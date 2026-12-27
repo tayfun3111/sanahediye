@@ -188,4 +188,389 @@
     .music-wrap iframe { width: 100%; height: 200px; border: 0; display: block; }
 
     .coupons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .coupon { border: 1.5px
+    .coupon { border: 1.5px dashed rgba(224, 109, 131, 0.55); background: var(--accent-soft); border-radius: 16px; padding: 18px; cursor: pointer; }
+    .coupon h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
+    .coupon p { font-size: 13px; color: var(--muted); }
+    .coupon-status { display: inline-block; margin-top: 10px; font-size: 11px; color: var(--gold); font-weight: 600; }
+    .coupon.used { opacity: 0.48; border-style: solid; }
+
+    .forgive-box { text-align: center; padding: 38px 24px; position: relative; min-height: 240px; }
+    .forgive-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 24px; }
+    .btn-stage { position: relative; height: 110px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .btn-yes, .btn-no { padding: 13px 32px; border-radius: 999px; font-size: 16px; font-weight: 600; border: none; cursor: pointer; touch-action: manipulation; }
+    .btn-yes { background: linear-gradient(135deg, #e06d83, #b83b56); color: #fff; }
+    .btn-no { background: rgba(255, 255, 255, 0.1); color: var(--text); border: 1px solid var(--border); position: relative; }
+    .accepted-box { display: none; margin-top: 16px; }
+    .accepted-box h3 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--accent); margin-bottom: 8px; }
+    .accepted-forever { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 560px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="intro-screen">
+    <span class="intro-kicker">Küçük bir sürpriz</span>
+    <h1 class="intro-title">Sana bir hediye var</h1>
+    <div class="intro-name">Açelya</div>
+    <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Mektubu aç">
+      <div class="wax-seal">T&amp;A</div>
+      <span class="envelope-hint">Mektubu Aç</span>
+    </button>
+  </section>
+
+  <main id="main-content">
+    <header class="couple-header">
+      <h1 class="couple-names">Tayfun <span class="amp">&amp;</span> Açelya</h1>
+      <p class="since-label">11 Ekim 2026 · 12:23’ten beri geçen süre</p>
+      <div class="counter-grid" aria-live="polite">
+        <div class="counter-box"><span class="counter-num" id="days">0</span><span class="counter-unit">Gün</span></div>
+        <div class="counter-box"><span class="counter-num" id="hours">00</span><span class="counter-unit">Saat</span></div>
+        <div class="counter-box"><span class="counter-num" id="minutes">00</span><span class="counter-unit">Dakika</span></div>
+        <div class="counter-box"><span class="counter-num" id="seconds">00</span><span class="counter-unit">Saniye</span></div>
+      </div>
+    </header>
+
+    <article class="letter-paper" id="apology-letter">
+      <h2 class="letter-heading">Özür Mektubum</h2>
+      <p>
+        Sevgilim, özür dilerim. Seni kırdığımı, incittiğimi biliyorum ve bunun ağırlığı içimde.
+        Bütün kusurlarıma rağmen bana sabrettiğin, beni büyüttüğün ve elimi bırakmadığın için sana minnettarım.
+        Bu sadece bir cümle değil; seni gerçekten duyan, anlayan ve kıymetini bilen adam olacağım.
+        Seni dün de seviyordum, bugün de, nefesim yettiğince seveceğim.
+      </p>
+      <div class="letter-sign">Sevgiyle<br />Tayfun</div>
+    </article>
+
+    <section class="section-card">
+      <h2 class="section-title">En Sevdiğim Şeyler</h2>
+      <ul class="fav-list">
+        <li><span class="fav-dot"></span><span>Bana kızamayışın</span></li>
+        <li><span class="fav-dot"></span><span>Sonsuz sabrın</span></li>
+        <li><span class="fav-dot"></span><span>Beni sevişin</span></li>
+        <li><span class="fav-dot"></span><span>Beni affetmen (umarım bugün de)</span></li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
+      <p class="section-sub">Edirne · 30 Eylül 2004 </p>
+      <div class="birth-sky">
+        <canvas id="birthSkyCanvas" aria-hidden="true"></canvas>
+        <iframe
+          title="30 Eylül 2004 Edirne gece gökyüzü"
+          src="https://stellarium-web.org/?date=2004-09-30T18%3A00%3A00Z&amp;lat=41.67719&amp;lng=26.55597&amp;elev=62"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="sky-note">
+        30 Eylül 2004 ·  Edirne (yerel saat).
+        <a href="https://stellarium-web.org/?date=2004-09-30T18%3A00%3A00Z&amp;lat=41.67719&amp;lng=26.55597&amp;elev=62" target="_blank" rel="noopener">Gökyüzünü ayrı sekmede aç ↗</a>
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Seni Sevmemin 100 Sebebi 💌</h2>
+      <div class="reasons-jar-wrap">
+        <div class="reason-paper" id="reasonPaper" aria-live="polite">
+          <span class="reason-number" id="reasonNumber">Sana özel</span>
+          <p id="reasonText">İlk sebebi görmek için aşağıdaki butona dokun...</p>
+        </div>
+        <button class="btn-yes" id="drawReasonBtn" type="button" onclick="drawReason()">1. sebebi göster ❤️</button>
+        <p class="reason-progress" id="reasonProgress">0 / 100 sebep gösterildi.</p>
+        <div class="reason-finish" id="reasonFinish" hidden><strong>100 sebebin hepsi bitti. ❤️</strong></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Fotoğraflarımız</h2>
+      <div class="photo-grid">
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto1.jpg')">
+          <div class="photo-fallback">foto1.jpg</div>
+          <img src="foto1.jpg" alt="Fotoğraf 1" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto2.jpg')">
+          <div class="photo-fallback">foto2.jpg</div>
+          <img src="foto2.jpg" alt="Fotoğraf 2" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto3.jpg')">
+          <div class="photo-fallback">foto3.jpg</div>
+          <img src="foto3.jpg" alt="Fotoğraf 3" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto4.jpg')">
+          <div class="photo-fallback">foto4.jpg</div>
+          <img src="foto4.jpg" alt="Fotoğraf 4" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="videoSection">
+      <h2 class="section-title">Bizden Kısa Bir Video</h2>
+      <p class="section-sub">Oynat tuşuna basarak izleyebilirsin</p>
+      <div class="video-wrap">
+        <video id="giftVideo" controls playsinline preload="auto">
+          <source src="./video.mp4?v=20261227k" type="video/mp4" />
+          Tarayıcın video oynatmayı desteklemiyor.
+        </video>
+        <div class="video-missing" id="videoMissing">
+          <strong>video.mp4 henüz yayınlanmamış (404)</strong>
+          <span>`index.html` ile aynı klasöre `video.mp4` yükleyip Actions bitince bu alan otomatik oynatıcıya döner.</span>
+        </div>
+      </div>
+      <p class="video-status" id="videoStatus">video.mp4 kontrol ediliyor...</p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">İlk Buluştuğumuz Yer</h2>
+      <div class="map-wrap">
+        <iframe title="Edirne Otogarı Harita" loading="lazy" src="https://www.google.com/maps?q=Edirne%20Otogar%C4%B1&output=embed"></iframe>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Bizim İçin Çalsın</h2>
+      <div class="music-wrap">
+        <iframe title="Kıraç - Endamın Yeter" src="https://www.youtube.com/embed/QhwRyFdBN8Q" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Aşk Kuponları</h2>
+      <div class="coupons-grid">
+        <div class="coupon" onclick="useCoupon(this)"><h3>Sorgusuz Dinleme Hakkı</h3><p>Sözünü kesmeden seni dinleyeceğim.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+        <div class="coupon" onclick="useCoupon(this)"><h3>Haritada Nokta Atışı Hakkı</h3><p>Gösterdiğin yere itirazsız gidiş.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+        <div class="coupon" onclick="useCoupon(this)"><h3>Trip &amp; Naz Hakkı</h3><p>İtirazsız gönlünü alma kuponu.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+        <div class="coupon" onclick="useCoupon(this)"><h3>Sürpriz Gün Planı</h3><p>Tamamen senin için hazırlanan gün.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+      </div>
+    </section>
+
+    <section class="section-card forgive-box" id="forgiveSection">
+      <h2 class="forgive-title">Beni affeder misin?</h2>
+      <div class="btn-stage" id="btnStage">
+        <button class="btn-yes" id="yesBtn" type="button">Evet</button>
+        <button class="btn-no" id="noBtn" type="button">Hayır</button>
+      </div>
+      <div class="accepted-box" id="acceptedBox">
+        <h3>Evet dedin ❤️</h3>
+        <p class="accepted-date" id="todayDateText">28.12.2026</p>
+        <p class="accepted-forever">Bu an sonsuza kadar burada kalacak</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Kapat" onclick="event.stopPropagation(); closeLightbox();">&times;</button>
+    <img id="lightboxImage" src="" alt="Büyütülmüş fotoğraf" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    var openBtn = document.getElementById("openLetterBtn");
+    if (openBtn) {
+      openBtn.addEventListener("click", function () {
+        document.body.classList.add("opened");
+        window.scrollTo(0, 0);
+        drawBirthSky();
+      });
+    }
+
+    function drawBirthSky() {
+      var canvas = document.getElementById("birthSkyCanvas");
+      if (!canvas) return;
+      var box = canvas.parentElement;
+      var w = box ? box.clientWidth : 700;
+      var h = box ? box.clientHeight : 430;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#030713");
+      grad.addColorStop(0.55, "#071329");
+      grad.addColorStop(1, "#020611");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      var seed = 30092004 + 2100 + 4168 + 2656;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      for (var i = 0; i < 180; i++) {
+        var x = rand() * w;
+        var y = rand() * h;
+        var r = 0.5 + rand() * 1.6;
+        var alpha = 0.25 + rand() * 0.75;
+        ctx.fillStyle = i % 9 === 0 ? "rgba(232,201,149," + alpha + ")" : "rgba(255,245,235," + alpha + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    window.addEventListener("resize", drawBirthSky);
+
+    var giftVideo = document.getElementById("giftVideo");
+    var videoMissing = document.getElementById("videoMissing");
+    var videoStatus = document.getElementById("videoStatus");
+    if (giftVideo && videoStatus) {
+      giftVideo.addEventListener("loadedmetadata", function () {
+        giftVideo.style.display = "block";
+        if (videoMissing) videoMissing.style.display = "none";
+        videoStatus.textContent = "Video hazır — oynatmak için dokun.";
+      });
+      giftVideo.addEventListener("error", function () {
+        giftVideo.style.display = "none";
+        if (videoMissing) videoMissing.style.display = "block";
+        videoStatus.textContent = "video.mp4 yayın kökünde bulunamadı (404).";
+      });
+    }
+
+    function openLightbox(src) {
+      var lb = document.getElementById("lightbox");
+      var img = document.getElementById("lightboxImage");
+      if (!lb || !img || !src) return;
+      img.src = src + "?t=" + Date.now();
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      var lb = document.getElementById("lightbox");
+      if (lb) lb.classList.remove("open");
+    }
+
+    var startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
+    function updateCounter() {
+      var diff = Math.max(0, Date.now() - startDate);
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    var reasons = [
+      "Gülüşün en sıradan günü bile güzelleştiriyor.",
+      "Sesini duyduğumda içim huzurla doluyor.",
+      "Gözlerine baktığımda kendimi kaybediyorum.",
+      "Yanımdayken dünya biraz daha güzel geliyor.",
+      "Varlığın bana kendimi şanslı hissettiriyor.",
+      "En küçük hâllerin bile kalbime dokunuyor.",
+      "Bir mesajın bile yüzümde kocaman bir gülümseme oluşturuyor.",
+      "Seninle konuşmak günün en güzel anlarından biri.",
+      "Kalbinin güzelliği yüzüne yansıyor.",
+      "Hayatıma kattığın mutluluk için seni seviyorum.",
+      "Senin yanında kendim olabiliyorum.",
+      "Bana umut verdiğin için seni seviyorum.",
+      "Bakışlarında kaybolmayı seviyorum.",
+      "Birlikte kurduğumuz hayalleri seviyorum.",
+      "Adını görmek bile içimi kıpır kıpır yapıyor.",
+      "Mutlu olduğunda benim de içim mutlulukla doluyor.",
+      "Üzüldüğünde yanında olmak istiyorum.",
+      "Seninle en basit anlar bile özel.",
+      "İçtenliğin kalbime iyi geliyor.",
+      "Her gün seni yeniden sevmek için bir sebep buluyorum.",
+      "Sabırlı oluşun bana çok şey öğretiyor.",
+      "Bana kendimi değerli hissettiriyorsun.",
+      "Gülüşünü tekrar tekrar görmek istiyorum.",
+      "Sesindeki sıcaklığı seviyorum.",
+      "Seninle gelecek hayali kurmak güzel.",
+      "Yanımda olmasan bile aklımda olmanı seviyorum.",
+      "Birlikte gülebilmeyi seviyorum.",
+      "Küçük şeylerden mutlu oluşunu seviyorum.",
+      "Düşünceli davranışların kalbime dokunuyor.",
+      "Seninle geçen zamanın nasıl aktığını anlamıyorum.",
+      "İyi ki yollarımız kesişmiş diyorum.",
+      "Hayatıma renk kattığın için seni seviyorum.",
+      "Bir bakışınla bütün günümü güzelleştirebiliyorsun.",
+      "Yanında kendimi evimde gibi hissediyorum.",
+      "Hayallerini ve hedeflerini seviyorum.",
+      "Güçlü duruşuna hayranım.",
+      "İçindeki çocuğu kaybetmemeni seviyorum.",
+      "Seninle konuşurken zamanın durmasını istiyorum.",
+      "Her hâlinle ayrı güzelsin.",
+      "Kalbimde sana ait çok özel bir yer var.",
+      "Birlikte yeni anılar biriktirme fikrini seviyorum.",
+      "Senin mutluluğun benim için çok kıymetli.",
+      "Bana kattığın güzel duyguları seviyorum.",
+      "Varlığın bile bazen her şeye yetiyor.",
+      "Seninle susmak bile güzel.",
+      "İçten kahkahalarını duymayı seviyorum.",
+      "Bana ilham verdiğin için seni seviyorum.",
+      "Her gün biraz daha tanımayı seviyorum.",
+      "Farkında olmadan bile beni mutlu ediyorsun.",
+      "Seninle aynı hayale bakabilmeyi seviyorum.",
+      "Kalbinin inceliğini seviyorum.",
+      "Birlikte aşacağımız zorluklara inanmayı seviyorum.",
+      "Bana güzel şeylerin mümkün olduğunu hatırlatıyorsun.",
+      "En güzel anılarımda senin de olmanı istiyorum.",
+      "Seninle sıradan bir yürüyüş bile unutulmaz olabilir.",
+      "Heyecanını ve enerjini seviyorum.",
+      "Bir şey anlatırken gözlerinin parlamasını seviyorum.",
+      "Senin fikirlerini dinlemeyi seviyorum.",
+      "Hayata kendine özgü bakışını seviyorum.",
+      "Bana yakın hissettirdiğin için seni seviyorum.",
+      "Her şeyin ötesinde, sen olduğun için seni seviyorum.",
+      "Seninle gülümsemek çok kolay.",
+      "İyi günlerimi daha güzel yapıyorsun.",
+      "Zor günlerde bile sevginin değerini hatırlatıyorsun.",
+      "Birlikte büyüyebileceğimize inanıyorum.",
+      "Seninle yeni yerler keşfetme düşüncesini seviyorum.",
+      "Paylaştığımız küçücük anları bile saklamak istiyorum.",
+      "İsmini kalbimde özel bir yere koydum.",
+      "Seninle kurduğum bağ benim için çok değerli.",
+      "Birlikte öğrenmeyi ve gelişmeyi seviyorum.",
+      "Bana sevginin emek olduğunu hatırlatıyorsun.",
+      "İçten bir sarılmanın hayalini bile seviyorum.",
+      "Seninle geleceğe umutla bakıyorum.",
+      "Her hâlinde kendine has bir güzellik var.",
+      "Hayatımda oluşun için minnettarım.",
+      "Seninle paylaştığım anların kıymetini biliyorum.",
+      "Birlikte yeni başlangıçlar yapma fikrini seviyorum.",
+      "Senin yanında daha cesur hissediyorum.",
+      "Kalbime dokunmayı başarıyorsun.",
+      "Seninle aynı şarkıyı dinlemeyi bile seviyorum.",
+      "Birlikte gülüp geçtiğimiz şeyleri hatırlamayı seviyorum.",
+      "Her konuşmamızdan sonra yüzümde bir tebessüm kalıyor.",
+      "Senin benzersiz oluşunu seviyorum.",
+      "Bana kendimi olduğum gibi kabul ettiriyorsun.",
+      "Birlikte sessizce oturabilmenin güzelliğini seviyorum.",
+      "Seninle paylaşacak daha çok hikâyemiz olsun istiyorum.",
+      "İçimde güzel duygular uyandırıyorsun.",
+      "Birlikte geçireceğimiz günleri heyecanla bekliyorum.",
+      "Senin varlığın dünyamı güzelleştiriyor.",
+      "Kalbimin sana yönelmesini seviyorum.",
+      "Her gün sana teşekkür etmek için yeni bir neden buluyorum.",
+      "Seninle hayatın küçük mucizelerini fark ediyorum.",
+      "Birlikte aşka emek vermeyi seviyorum.",
+      "Seninle kurduğum her güzel hayali seviyorum.",
+      "Sana duyduğum sevgi kelimelere sığmıyor.",
+      "Bana en güzel duyguların yanında güveni de hissettiriyorsun.",
+      "Seninle paylaştığım her küçük anı değerli buluyorum.",
+      "Senin gülüşün benim en sevdiğim manzaralardan biri.",
+      "Hayatımda olduğun için kendimi çok şanslı hissediyorum.",
+      "Çünkü bütün bu nedenlerin sonunda, seni sadece sen olduğun için seviyorum."
+    ];
+    var reasonIndex = 0;
+
+    function drawReason() {
+      if (reasonIndex >= reasons.length) return;
+
+      var item = reasons[reasonIndex];
+      reasonIndex += 1;
+
+      document.getElementById("reasonNumber").textContent = "Sebep #" + reasonIndex;
+      document.getElementById("reasonText").textContent = item;
+      document.getElementById("reasonProgress").textContent = reasonIndex + " / 100 sebep gösterildi.";
+
+      if (reasonIndex === reasons.length) {
+        document.getElementById("reasonFinish").hidden = false;
+        var button = document.getElementById("drawReasonBtn");
+        button.
