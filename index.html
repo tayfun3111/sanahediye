@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana Bir Hediye Var — Açelya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120d10;
+      --bg-soft: #1b1318;
+      --card: rgba(33, 23, 29, 0.88);
+      --paper: #faf4ee;
+      --paper-ink: #2a1f24;
+      --text: #f7eff2;
+      --muted: #cbb7c0;
+      --accent: #e06d83;
+      --accent-soft: rgba(224, 109, 131, 0.16);
+      --gold: #d8b27c;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(224, 109, 131, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(216, 178, 124, 0.12), transparent 45%),
+        linear-gradient(160deg, #0e0a0c 0%, #191116 55%, #110c0f 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Açılış Zarf Ekranı */
+    #intro-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #intro-screen.hidden {
+      display: none;
+    }
+
+    .intro-kicker {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .intro-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      color: var(--accent);
+      margin-bottom: 34px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 260px;
+      height: 170px;
+      background: linear-gradient(145deg, #f5ebe1, #e8d8c8);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .envelope-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 92px solid #dec7b2;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 30px 70px rgba(224, 109, 131, 0.28);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d94c67, #8f2238);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      margin-top: 12px;
+    }
+
+    .envelope-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5e474e;
+    }
+
+    /* Ana İçerik */
+    #main-content {
+      display: none;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 96px;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    #main-content.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .couple-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .couple-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .couple-names .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1.25em;
+      margin: 0 10px;
+    }
+
+    .since-label {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* Canlı Sayaç */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px auto 40px;
+      max-width: 620px;
+    }
+
+    .counter-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .counter-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .counter-unit {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Bölümler */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Özür Mektubu Kağıdı */
+    .letter-paper {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .letter-paper p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #8f2238;
+    }
+
+    /* En Sevdiğim Şeyler */
+    .fav-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .fav-list li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .fav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+   /* Fotoğraflar */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.photo-item {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  position: relative;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.photo-item img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Büyütme (Lightbox) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 88vh;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+
+    /* Doğum gününe özel romantik yıldız gökyüzü */
+    .birth-sky {
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(55,75,125,.22), transparent 55%),
+        radial-gradient(ellipse at 78% 18%, rgba(39,57,105,.18), transparent 42%),
+        linear-gradient(155deg, #030713, #071329 52%, #020611);
+      border: 1px solid rgba(216,178,124,.35);
+      box-shadow: inset 0 0 55px rgba(0,0,0,.45), 0 15px 40px rgba(0,0,0,.25);
+    }
+    .birth-sky::before, .birth-sky::after { content: none; }
+    .sky-chart { position:absolute; inset:0; width:100%; height:100%; opacity:.98; }
+    .sky-chart .sky-guide { fill:none; stroke:rgba(185,205,235,.12); stroke-width:1; }
+    .sky-chart .real-star { fill:#f4f0e6; filter:drop-shadow(0 0 2px rgba(225,235,255,.55)); }
+    .sky-chart .bright { fill:#fff7df; filter:drop-shadow(0 0 7px rgba(255,235,190,.95)); }
+    .sky-chart text { fill:rgba(215,226,245,.75); font:11px Georgia,serif; letter-spacing:.04em; }
+    .sky-chart .milkyway { fill:none; stroke:rgba(180,196,230,.09); stroke-width:82; filter:blur(18px); }
+    .sky-glow {
+      position: absolute;
+      width: 70%;
+      height: 65%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(224,109,131,.15), transparent 68%);
+      filter: blur(12px);
+    }
+    .sky-caption {
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      padding: 24px;
+      text-shadow: 0 2px 18px rgba(0,0,0,.8);
+    }
+    .sky-date {
+      color: #e8c995;
+      letter-spacing: .3em;
+      font-size: 11px;
+    }
+    .sky-caption strong {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      color: #fff1dc;
+      font-weight: 600;
+    }
+    .sky-caption span:last-child {
+      color: #e9dce8;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+    }
+    .sky-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    @keyframes starDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-35px,24px,0); } }
+    @keyframes starTwinkle { from { opacity: .45; } to { opacity: 1; } }
+
+    /* 100 sebep kavanozu */
+    .reasons-jar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 16px;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at top, rgba(224,109,131,.13), transparent 68%);
+    }
+    .reasons-jar {
+      width: 150px;
+      height: 174px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 3px solid rgba(255,235,241,.62);
+      border-top: 0;
+      border-radius: 24px 24px 38px 38px;
+      background: linear-gradient(110deg, rgba(255,255,255,.24), rgba(255,255,255,.04) 38%, rgba(224,109,131,.16));
+      box-shadow: inset 8px 0 18px rgba(255,255,255,.12), 0 12px 35px rgba(0,0,0,.25), 0 0 28px rgba(224,109,131,.18);
+      animation: jarFloat 3s ease-in-out infinite;
+    }
+    .jar-lid {
+      position: absolute;
+      top: -10px;
+      left: -7px;
+      width: 158px;
+      height: 17px;
+      border-radius: 7px;
+      background: linear-gradient(#f0d4ad, #b98d62);
+      box-shadow: 0 4px 8px rgba(0,0,0,.25);
+    }
+    .jar-heart {
+      position: absolute;
+      top: 23px;
+      color: #ff8da5;
+      font-size: 30px;
+      text-shadow: 0 0 18px rgba(255,141,165,.8);
+    }
+    .jar-label {
+      margin-top: 36px;
+      padding: 10px 13px;
+      border: 1px solid rgba(216,178,124,.65);
+      border-radius: 8px;
+      background: rgba(250,244,238,.92);
+      color: #633847;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      transform: rotate(-3deg);
+    }
+    .reason-paper {
+      width: min(100%, 430px);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fff8f0, #f0dfd4);
+      color: #39242b;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    .reason-number {
+      color: #a34860;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .reason-paper p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .reason-button { min-width: 190px; }
+    .reason-progress { color: var(--muted); font-size: 12px; text-align: center; }
+    .reason-finish {
+      text-align: center;
+      color: var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+    }
+    .reason-finish[hidden] { display: none; }
+    @keyframes jarFloat { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+
+    /* Harita */
+    .map-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 300px;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Müzik Kutusu */
+    .music-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b090a;
+    }
+
+    .music-wrap iframe {
+      width: 100%;
+      height: 200px;
+      border: 0;
+      display: block;
+    }
+
+    /* Aşk Kuponları */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .coupon {
+      border: 1.5px dashed rgba(224, 109, 131, 0.55);
+      background: var(--accent-soft);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+      position: relative;
+    }
+
+    .coupon:hover {
+      transform: translateY(-3px);
+    }
+
+    .coupon h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .coupon p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .coupon-status {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .coupon.used {
+      opacity: 0.48;
+      border-style: solid;
+    }
+
+    /* Final Soru Alanı */
+    .forgive-box {
+      text-align: center;
+      padding: 38px 24px;
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+    }
+
+    .forgive-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      margin-bottom: 26px;
+    }
+
+    .btn-stage {
+      position: relative;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .btn-yes, .btn-no {
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #e06d83, #b83b56);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(224, 109, 131, 0.35);
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.06);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 3;
+    }
+
+    .accepted-box {
+      display: none;
+      margin-top: 16px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .accepted-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .accepted-date {
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .accepted-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. GİRİŞ EKRANI -->
+  <section id="intro-screen">
+    <span class="intro-kicker">Küçük bir sürpriz</span>
+    <h1 class="intro-title">Sana bir hediye var</h1>
+    <div class="intro-name">Açelya</div>
+
+    <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Mektubu aç">
+      <div class="wax-seal">T&amp;A</div>
+      <span class="envelope-hint">Mektubu Aç</span>
+    </button>
+  </section>
+
+  <!-- 2. ANA SAYFA -->
+  <main id="main-content">
+
+    <!-- Başlık & Canlı Sayaç -->
+    <header class="couple-header">
+      <h1 class="couple-names">Tayfun <span class="amp">&amp;</span> Açelya</h1>
+      <p class="since-label">11 Ekim 2026 · 12:23’ten beri geçen süre</p>
+
+      <div class="counter-grid" aria-live="polite">
+        <div class="counter-box">
+          <span class="counter-num" id="days">0</span>
+          <span class="counter-unit">Gün</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="hours">00</span>
+          <span class="counter-unit">Saat</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="minutes">00</span>
+          <span class="counter-unit">Dakika</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-num" id="seconds">00</span>
+          <span class="counter-unit">Saniye</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Özür Mektubu -->
+    <article class="letter-paper" id="apology-letter">
+      <p>
+        Açelya, özür dilerim. Aptallık ettim ve pişmanım bunu biliyorum.
+        Bana sabrettiğin, daha iyi biri olmayı öğrettiğin ve hâlâ yanımda olduğun için teşekkür ederim.
+        Söz veriyorum: daha çok dinleyeceğim, daha az konuşacağım.
+        Seni bugün de, her gün de seviyorum.
+      </p>
+      <div class="letter-sign">
+        Sevgiyle<br />
+        Tayfun
+      </div>
+    </article>
+
+    <!-- En Sevdiğim Şeyler -->
+    <section class="section-card">
+      <h2 class="section-title">En Sevdiğim Şeyler</h2>
+      <ul class="fav-list">
+        <li><span class="fav-dot"></span><span>Bana kızamayışın</span></li>
+        <li><span class="fav-dot"></span><span>Sonsuz sabrın</span></li>
+        <li><span class="fav-dot"></span><span>Beni sevişin</span></li>
+        <li><span class="fav-dot"></span><span>Beni affetmen (umarım bugün de)</span></li>
+      </ul>
+    </section>
+
+    <!-- Açelya'nın doğduğu gece: tarih temalı yıldızlı gökyüzü -->
+    <section class="section-card">
+      <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
+      <p class="section-sub">Edirne · 30 Eylül 2004 ·</p>
+      <div class="birth-sky" aria-label="Edirne, 30 Eylül 2004 saat 21.00 gökyüzü yıldız haritası">
+        <svg class="sky-chart" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#02050d"/><stop offset=".55" stop-color="#071326"/><stop offset=".88" stop-color="#14233a"/><stop offset="1" stop-color="#263246"/>
+ </linearGradient>
+ <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff1c7" stop-opacity=".7"/><stop offset="1" stop-color="#fff1c7" stop-opacity="0"/></radialGradient>
+ <linearGradient id="horizonGlow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8d9ab0" stop-opacity=".12"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></linearGradient>
+ <filter id="moonGlow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1000" height="500" fill="url(#nightSky)"/>
+<path d="M0 355 Q160 330 310 360 T650 350 T1000 355 L1000 500 L0 500Z" fill="url(#horizonGlow)"/>
+<path class="sky-guide" d="M103.9,62.0 L543.1,187.2"/><path class="sky-guide" d="M103.9,62.0 L752.9,131.7"/><path class="sky-guide" d="M752.9,131.7 L543.1,187.2"/><path class="sky-guide" d="M130.5,225.5 L241.9,241.7"/><path class="sky-guide" d="M241.9,241.7 L321.1,228.6"/><path class="sky-guide" d="M321.1,228.6 L278.0,192.2"/>
+<circle class="real-star" cx="241.9" cy="241.7" r="1.19" opacity="0.93"/><circle class="real-star" cx="130.5" cy="225.5" r="1.10" opacity="0.91"/><circle class="real-star" cx="334.2" cy="405.3" r="1.21" opacity="0.94"/><circle class="real-star" cx="207.6" cy="349.8" r="1.22" opacity="0.94"/><circle class="real-star" cx="2.6" cy="250.5" r="1.23" opacity="0.94"/><circle class="real-star" cx="118.0" cy="332.2" r="1.32" opacity="0.97"/><circle class="real-star" cx="85.8" cy="399.0" r="2.14" opacity="1.00"/><circle class="real-star" cx="948.5" cy="351.4" r="1.32" opacity="0.97"/><circle class="real-star" cx="905.3" cy="331.4" r="1.33" opacity="0.97"/><circle class="real-star" cx="874.3" cy="321.9" r="1.29" opacity="0.96"/><circle class="real-star" cx="794.6" cy="383.2" r="2.20" opacity="1.00"/><circle class="real-star" cx="941.0" cy="251.3" r="1.18" opacity="0.93"/><circle class="real-star" cx="779.3" cy="301.4" r="1.11" opacity="0.91"/><circle class="real-star" cx="639.4" cy="418.0" r="1.67" opacity="1.00"/><circle class="real-star" cx="636.6" cy="356.3" r="1.01" opacity="0.89"/><circle class="real-star" cx="591.4" cy="421.3" r="1.40" opacity="0.98"/><circle class="real-star" cx="679.1" cy="244.9" r="1.18" opacity="0.93"/><circle class="real-star" cx="844.6" cy="158.6" r="1.10" opacity="0.91"/><circle class="real-star" cx="569.2" cy="391.1" r="1.32" opacity="0.97"/><circle class="real-star" cx="752.9" cy="131.7" r="2.17" opacity="1.00"/><circle class="real-star" cx="559.1" cy="348.5" r="1.21" opacity="0.94"/><circle class="real-star" cx="543.1" cy="187.2" r="1.81" opacity="1.00"/><circle class="real-star" cx="103.9" cy="62.0" r="1.58" opacity="1.00"/><circle class="real-star" cx="404.9" cy="198.1" r="1.03" opacity="0.89"/><circle class="real-star" cx="408.2" cy="384.6" r="1.62" opacity="1.00"/><circle class="real-star" cx="278.0" cy="192.2" r="1.02" opacity="0.89"/><circle class="real-star" cx="321.1" cy="228.6" r="1.00" opacity="0.88"/>
+
+<g class="moon-group" transform="translate(229.7 379.0)">
+  <circle r="23" fill="#fff0bd" opacity=".10" filter="url(#moonGlow)"/>
+  <circle r="8.4" fill="#fff4d7"/>
+  <path d="M 2.0 -8.15 A 8.4 8.4 0 0 1 2.0 8.15 A 7.3 8.4 0 0 0 2.0 -8.15" fill="#29354d" opacity=".22"/>
+</g>
+<path d="M0 432 Q70 425 125 431 T260 429 T400 433 T540 428 T690 432 T850 429 T1000 433 L1000 500 L0 500Z" fill="#050912" opacity=".88"/>
+<path d="M0 448 L0 434 L65 434 L65 448 L82 448 L82 438 L104 438 L104 448 L190 448 L190 436 L207 436 L207 448 L300 448 L300 440 L326 440 L326 448 L420 448 L420 435 L444 435 L444 448 L535 448 L535 439 L560 439 L560 448 L660 448 L660 435 L683 435 L683 448 L770 448 L770 440 L790 440 L790 448 L890 448 L890 436 L916 436 L916 448 L1000 448 L1000 500 L0 500Z" fill="#03070d" opacity=".95"/>
+<g class="horizon-labels" fill="#aab8cc" opacity=".65" font-family="Georgia,serif" font-size="12" letter-spacing="2">
+ <text x="18" y="474">KUZEY</text><text x="250" y="474">DOĞU</text><text x="500" y="474">GÜNEY</text><text x="750" y="474">BATI</text>
+</g>
+</svg>
+        <div class="sky-caption">
+          <span class="sky-date">30 · 09 · 2004</span>
+          <strong>Açelya</strong>
+          <span>Sen doğduğun gece, gökyüzüne bir yıldız daha eklendi.</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 100 sebep kavanozu -->
+    <section class="section-card reasons-section">
+      <h2 class="section-title">Seni Sevmemin 100 Sebebi 💌</h2>
+      <p class="section-sub">Kavanoza dokun, içinden sana özel bir not çıksın.</p>
+      <div class="reasons-jar-wrap">
+        <div class="reasons-jar" aria-hidden="true">
+          <div class="jar-lid"></div>
+          <div class="jar-heart">♥</div>
+          <div class="jar-label">Açelya'ya<br/>100 küçük not</div>
+        </div>
+        <div class="reason-paper" id="reasonPaper" aria-live="polite">
+          <span class="reason-number" id="reasonNumber">Sana özel</span>
+          <p id="reasonText">Her dokunuşunda kalbimden bir sebep çıkacak...</p>
+        </div>
+        <button class="btn-yes reason-button" id="drawReasonBtn" type="button">Bir sebep çek ❤️</button>
+        <p class="reason-progress" id="reasonProgress">100 güzel sebep seni bekliyor.</p>
+        <div class="reason-finish" id="reasonFinish" hidden>
+          <strong>100 sebebin hepsi bitti. ❤️</strong>
+          <span>Ama seni sevmek için daha binlerce sebep bulabilirim.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fotoğraflarımız -->
+    <section class="section-card">
+      <h2 class="section-title">Fotoğraflarımız</h2>
+      <p class="section-sub">Bizden kalan en güzel kareler</p>
+      <div class="photo-grid">
+        <div class="photo-item" role="button" tabindex="0" aria-label="Fotoğrafı büyüt" data-photo="foto1.jpg">
+          <div class="photo-fallback">foto1.jpg eklendiğinde burada görünecek</div>
+          <img src="foto1.jpg" alt="Tayfun ve Açelya 1" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" aria-label="Fotoğrafı büyüt" data-photo="foto2.jpg">
+          <div class="photo-fallback">foto2.jpg eklendiğinde burada görünecek</div>
+          <img src="foto2.jpg" alt="Tayfun ve Açelya 2" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" aria-label="Fotoğrafı büyüt" data-photo="foto3.jpg">
+          <div class="photo-fallback">foto3.jpg eklendiğinde burada görünecek</div>
+          <img src="foto3.jpg" alt="Tayfun ve Açelya 3" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" aria-label="Fotoğrafı büyüt" data-photo="foto4.jpg">
+          <div class="photo-fallback">foto4.jpg eklendiğinde burada görünecek</div>
+          <img src="foto4.jpg" alt="Tayfun ve Açelya 4" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- İlk Buluştuğumuz Yer -->
+    <section class="section-card">
+      <h2 class="section-title">İlk Buluştuğumuz Yer</h2>
+      <p class="section-sub">Edirne Otogarı — Her şeyin başladığı nokta</p>
+      <div class="map-wrap">
+        <iframe
+          title="Edirne Otogarı Harita"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Edirne%20Otogar%C4%B1&output=embed">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Şarkımız -->
+    <section class="section-card">
+      <h2 class="section-title">Bizim İçin Çalsın</h2>
+      <p class="section-sub">Kıraç — Endamın Yeter</p>
+      <div class="music-wrap">
+        <iframe
+          id="ytPlayer"
+          title="Kıraç - Endamın Yeter"
+          src="https://www.youtube.com/embed/QhwRyFdBN8Q"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Aşk Kuponları -->
+    <section class="section-card">
+      <h2 class="section-title">Aşk Kuponları</h2>
+      <p class="section-sub">İstediğin zaman kullan ama her biri sadece bir kez geçerli</p>
+      <div class="coupons-grid">
+        <div class="coupon" onclick="useCoupon(this)">
+          <h3>Sorgusuz Dinleme Hakkı</h3>
+          <p>Sözünü hiç kesmeden, savunmaya geçmeden sadece seni dinleyeceğim uzun bir sohbet.</p>
+          <span class="coupon-status">Kullanmak için dokun</span>
+        </div>
+        <div class="coupon" onclick="useCoupon(this)">
+          <h3>Haritada Nokta Atışı Hakkı</h3>
+          <p>Haritada parmağını koyduğun yere itirazsız gidiş.</p>
+          <span class="coupon-status">Kullanmak için dokun</span>
+        </div>
+        <div class="coupon" onclick="useCoupon(this)">
+          <h3>Trip &amp; Naz Hakkı</h3>
+          <p>Ne kadar kızarsan kız, tek kelime itiraz etmeden gönlünü alma kuponu.</p>
+          <span class="coupon-status">Kullanmak için dokun</span>
+        </div>
+        <div class="coupon" onclick="useCoupon(this)">
+          <h3>Sürpriz Gün Planı</h3>
+          <p>Tüm detaylarını benim hazırladığım, senin sadece eşlik edeceğin bir gün.</p>
+          <span class="coupon-status">Kullanmak için dokun</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beni Affeder Misin? -->
+    <section class="section-card forgive-box" id="forgiveSection">
+      <h2 class="forgive-title" id="forgiveTitle">Beni affeder misin?</h2>
+
+      <div class="btn-stage" id="btnStage">
+        <button class="btn-yes" id="yesBtn" type="button">Evet</button>
+        <button class="btn-no" id="noBtn" type="button">Hayır</button>
+      </div>
+
+      <div class="accepted-box" id="acceptedBox">
+        <h3>Evet dedin ❤️</h3>
+        <p class="accepted-date" id="todayDateText"></p>
+        <p class="accepted-sub">Bu an sonsuza kadar burada kalacak.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fotoğrafa tıklanınca açılan büyük görünüm -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Büyük fotoğraf görünümü" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Kapat" onclick="event.stopPropagation(); closeLightbox();">&times;</button>
+    <img id="lightboxImage" src="" alt="Büyütülmüş fotoğraf" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    // Fotoğrafları büyütme ve kapatma
+    function openLightbox(imageSrc) {
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightboxImage");
+      lightboxImage.src = imageSrc;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById("lightbox");
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Fotoğraf kutularına doğrudan tıklama ve klavye desteği.
+    document.querySelectorAll(".photo-item").forEach((item) => {
+      const image = item.querySelector("img");
+      const imageSrc = item.dataset.photo || (image ? image.getAttribute("src") : "");
+
+      item.addEventListener("click", () => {
+        if (imageSrc) openLightbox(imageSrc);
+      });
+
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (imageSrc) openLightbox(imageSrc);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+
+    // Mektubu açma
+    const openBtn = document.getElementById("openLetterBtn");
+    const intro = document.getElementById("intro-screen");
+    const main = document.getElementById("main-content");
+
+    openBtn.addEventListener("click", () => {
+      intro.classList.add("hidden");
+      main.classList.add("visible");
+
+      // Zarfı açma tıklaması kullanıcı etkileşimi olduğu için müziği başlatmayı dene.
+      const ytPlayer = document.getElementById("ytPlayer");
+      if (ytPlayer && !ytPlayer.dataset.autoplayStarted) {
+        ytPlayer.dataset.autoplayStarted = "true";
+        ytPlayer.src = "https://www.youtube.com/embed/QhwRyFdBN8Q?autoplay=1&playsinline=1";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Canlı sayaç: 11 Ekim 2026 12:23 (Türkiye saati +03:00)
+    const startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
+
+    function updateCounter() {
+      const now = Date.now();
+      const diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Tek kullanımlık kupon işaretleme
+    function useCoupon(el) {
+      if (el.classList.contains("used")) return;
+      el.classList.add("used");
+      const status = el.querySelector(".coupon-status");
+      status.textContent = "Kullanıldı ✓";
+    }
+
+    // Üç tıklamadan sonra kaybolan Hayır butonu
+    const noBtn = document.getElementById("noBtn");
+    const stage = document.getElementById("btnStage");
+    let noClickCount = 0;
+
+    function moveNoButton() {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(20, stageRect.width - btnRect.width - 10);
+      const maxY = Math.max(10, stageRect.height - btnRect.height - 10);
+
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = randX + "px";
+      noBtn.style.top = randY + "px";
+    }
+
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      noClickCount += 1;
+      if (noClickCount >= 3) {
+        noBtn.style.display = "none";
+        return;
+      }
+      moveNoButton();
+    });
+
+
+    // 100 sevgi notu: her not yalnızca bir kez gösterilir.
+    const loveReasons = [      'Çünkü gülüşün en sıradan günümü bile güzelleştiriyor.',
+      'Çünkü sesini duyunca içim huzurla doluyor.',
+      'Çünkü yanımdayken kendimi evimde gibi hissediyorum.',
+      'Çünkü gözlerinle bazen tek kelime etmeden konuşuyorsun.',
+      'Çünkü en küçük şeyleri bile özel hâle getiriyorsun.',
+      'Çünkü seninle gülmek başka güzel.',
+      'Çünkü varlığın bana güç veriyor.',
+      'Çünkü hayallerini anlatırken gözlerinin parlamasını seviyorum.',
+      'Çünkü bazen sadece yanında sessizce durmak bile yetiyor.',
+      'Çünkü kalbime iyi geliyorsun.',
+      'Çünkü kendin gibi olmandan daha güzel bir şey yok.',
+      'Çünkü birlikte biriktirdiğimiz anılar çok kıymetli.',
+      'Çünkü bana sabretmeyi ve dinlemeyi öğretiyorsun.',
+      'Çünkü mutlu olduğunda ben de mutlu oluyorum.',
+      'Çünkü üzgünken bile ne kadar değerli olduğunu unutmuyorum.',
+      'Çünkü bakışların içimi ısıtıyor.',
+      'Çünkü seninle gelecek hayali kurabiliyorum.',
+      'Çünkü en güzel tesadüfüm sensin.',
+      'Çünkü bir mesajın bile günümü değiştirebiliyor.',
+      'Çünkü yan yana yürümek bile benim için özel.',
+      'Çünkü küçük mutlulukları paylaşmayı seviyorsun.',
+      'Çünkü bana kendimi daha iyi biri olmak isterken bulduruyorsun.',
+      'Çünkü kahkahalarını tekrar tekrar duymak istiyorum.',
+      'Çünkü seninle zamanın nasıl geçtiğini anlamıyorum.',
+      'Çünkü bazen tek bir sarılman her şeye yetiyor.',
+      'Çünkü kendine has hâllerin var ve hepsini seviyorum.',
+      'Çünkü bana güzel şeylerin hâlâ mümkün olduğunu hatırlatıyorsun.',
+      'Çünkü birlikte susmak bile hiç sıkıcı değil.',
+      'Çünkü en güzel planlarımda sen varsın.',
+      'Çünkü yanında kendim olabiliyorum.',
+      'Çünkü gözlerinin içindeki neşeyi seviyorum.',
+      'Çünkü bana umut veriyorsun.',
+      'Çünkü seninle sıradan bir gün bile hatıraya dönüşüyor.',
+      'Çünkü elini tuttuğumda dünya biraz daha sakinleşiyor.',
+      'Çünkü düşüncelerin ve fikirlerin benim için değerli.',
+      'Çünkü kendine özgü gülüşünü hiçbir şeye değişmem.',
+      'Çünkü uzak olsak bile aklımın bir köşesinde hep varsın.',
+      'Çünkü birlikte öğrenmek ve büyümek istiyorum.',
+      'Çünkü bana sevginin emek vermek olduğunu hatırlatıyorsun.',
+      'Çünkü seninle kurduğum küçük hayaller bile kocaman.',
+      'Çünkü güzel kalbinle dünyayı güzelleştiriyorsun.',
+      'Çünkü bazen adını görmek bile yüzümü güldürüyor.',
+      'Çünkü seninle paylaştığım her anın ayrı bir yeri var.',
+      'Çünkü heyecanını benimle paylaşmanı seviyorum.',
+      'Çünkü bana kendimi şanslı hissettiriyorsun.',
+      'Çünkü en sevdiğim hikâyenin içindesin.',
+      'Çünkü sarılınca hiçbir yere gitmek istemiyorum.',
+      'Çünkü birlikte yeni yerler keşfetmek istiyorum.',
+      'Çünkü küçük sürprizleri güzelleştiriyorsun.',
+      'Çünkü senin mutluluğun benim için önemli.',
+      'Çünkü hayatıma kattığın renkleri seviyorum.',
+      'Çünkü bazen bir bakışın bütün günümü güzelleştiriyor.',
+      'Çünkü sana anlatacak şeylerim hiç bitmiyor.',
+      'Çünkü seninle geleceğe daha umutla bakıyorum.',
+      'Çünkü en güzel anlarımın içinde sen varsın.',
+      'Çünkü bana sevginin sadece söz değil, davranış olduğunu gösteriyorsun.',
+      'Çünkü birlikte aşacağımız şeylere inanıyorum.',
+      'Çünkü yanında zaman geçirmek bana iyi geliyor.',
+      'Çünkü kendine has tatlı inatlarını bile seviyorum.',
+      'Çünkü bir şeyi heyecanla anlatışını dinlemeyi seviyorum.',
+      'Çünkü seninle her mevsimin ayrı güzel olacağını düşünüyorum.',
+      'Çünkü varlığın hayatımda güzel bir iz bıraktı.',
+      'Çünkü seninle yeni anılar biriktirmek istiyorum.',
+      'Çünkü gülümsemeni korumak için çabalamak istiyorum.',
+      'Çünkü bana dünyada tek bir kişinin bile çok şey değiştirebileceğini gösterdin.',
+      'Çünkü bazen hiçbir şey yapmadan yanında olmak yetiyor.',
+      'Çünkü en sevdiğim bildirimlerden biri senden gelen mesaj.',
+      'Çünkü birlikte yaşlanma fikri bile içimi ısıtıyor.',
+      'Çünkü her gün seni yeniden tanımayı seviyorum.',
+      'Çünkü kusursuz olmak zorunda değilsin; sen olduğun için güzelsin.',
+      'Çünkü fikir ayrılıklarımızda bile birbirimizi anlamayı öğrenebiliriz.',
+      'Çünkü bana daha dikkatli ve düşünceli olmayı hatırlatıyorsun.',
+      'Çünkü en güzel tesadüfümün adısın.',
+      'Çünkü seninle paylaşılan bir kahve bile unutulmaz olabilir.',
+      'Çünkü yanında kendimi daha cesur hissediyorum.',
+      'Çünkü gözlerinin içindeki ışığı seviyorum.',
+      'Çünkü birlikte gülüp birlikte çözüm bulabilmeyi istiyorum.',
+      'Çünkü her fotoğrafımızda ayrı bir an saklı.',
+      'Çünkü seninle konuşmak günün en güzel kısmı olabiliyor.',
+      'Çünkü bana sevginin kıymetini hatırlatıyorsun.',
+      'Çünkü küçük detayları fark etmeni seviyorum.',
+      'Çünkü hayata kattığın zarafeti seviyorum.',
+      'Çünkü seninle yeni başlangıçlar düşünmek güzel.',
+      'Çünkü bana ilham veriyorsun.',
+      'Çünkü en sevdiğim yer bazen sadece yanın oluyor.',
+      'Çünkü kalbimde sana ait çok özel bir yer var.',
+      'Çünkü birlikte kurduğumuz hayaller için emek vermek istiyorum.',
+      'Çünkü içtenliğini seviyorum.',
+      'Çünkü seninle her şey daha anlamlı geliyor.',
+      'Çünkü bana en güzel anların paylaşınca çoğaldığını gösteriyorsun.',
+      'Çünkü seni tanımış olmak hayatımın güzel bir parçası.',
+      'Çünkü her hâlinle kendine özgüsün.',
+      'Çünkü birlikte geçirdiğimiz zamanın değerini biliyorum.',
+      'Çünkü sana güzel günler yaşatmak istiyorum.',
+      'Çünkü seninle bir ömürlük anılar biriktirmeyi hayal ediyorum.',
+      'Çünkü bugün de seni seçiyorum.',
+      'Çünkü yarın da seni tanımaya devam etmek istiyorum.',
+      'Çünkü 100 sebep yazsam da anlatmaya yetmeyecek.',
+      'Çünkü bütün bu sebeplerin en güzeli sensin: Açelya.',
+      'Çünkü seni sevmek, her gün yeniden iyi ki demek.'];
+    for (let i = loveReasons.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [loveReasons[i], loveReasons[j]] = [loveReasons[j], loveReasons[i]];
+    }
+    let reasonIndex = 0;
+    const drawReasonBtn = document.getElementById("drawReasonBtn");
+    if (drawReasonBtn) {
+      drawReasonBtn.addEventListener("click", () => {
+        if (reasonIndex >= loveReasons.length) return;
+        document.getElementById("reasonNumber").textContent = `${reasonIndex + 1} / 100`;
+        document.getElementById("reasonText").textContent = loveReasons[reasonIndex];
+        document.getElementById("reasonProgress").textContent = `${reasonIndex + 1} güzel sebep keşfedildi.`;
+        reasonIndex += 1;
+        if (reasonIndex === loveReasons.length) {
+          drawReasonBtn.textContent = "Notların hepsi açıldı ❤️";
+          drawReasonBtn.disabled = true;
+          document.getElementById("reasonFinish").hidden = false;
+          document.getElementById("reasonProgress").textContent = "100 / 100 — Hepsi senin için.";
+        }
+      });
+    }
+
+    // Evet tıklanınca bugünün tarihi
+    const yesBtn = document.getElementById("yesBtn");
+    const acceptedBox = document.getElementById("acceptedBox");
+    const todayDateText = document.getElementById("todayDateText");
+
+    yesBtn.addEventListener("click", () => {
+      const today = new Date();
+      const formatted = today.toLocaleDateString("tr-TR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      todayDateText.textContent = formatted;
+      stage.style.display = "none";
+      acceptedBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>
