@@ -298,6 +298,21 @@
       background: #000;
     }
 
+    .video-missing {
+      display: none;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .video-missing strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
     .video-status {
       margin-top: 10px;
       font-size: 12px;
@@ -471,11 +486,15 @@
       <p class="section-sub">Oynat tuşuna basarak izleyebilirsin</p>
       <div class="video-wrap">
         <video id="giftVideo" controls playsinline preload="auto">
-          <source src="video.mp4" type="video/mp4" />
+          <source src="./video.mp4?v=20261227" type="video/mp4" />
           Tarayıcın video oynatmayı desteklemiyor.
         </video>
+        <div class="video-missing" id="videoMissing">
+          <strong>video.mp4 henüz yayınlanmamış (404)</strong>
+          <span>`index.html` ile aynı klasöre `video.mp4` yükleyip Actions bitince bu alan otomatik oynatıcıya döner.</span>
+        </div>
       </div>
-      <p class="video-status" id="videoStatus">video.mp4 yükleniyor...</p>
+      <p class="video-status" id="videoStatus">video.mp4 kontrol ediliyor...</p>
     </section>
 
     <section class="section-card">
@@ -596,13 +615,18 @@
     }
 
     var giftVideo = document.getElementById("giftVideo");
+    var videoMissing = document.getElementById("videoMissing");
     var videoStatus = document.getElementById("videoStatus");
     if (giftVideo && videoStatus) {
       giftVideo.addEventListener("loadedmetadata", function () {
+        giftVideo.style.display = "block";
+        if (videoMissing) videoMissing.style.display = "none";
         videoStatus.textContent = "Video hazır — oynatmak için dokun.";
       });
       giftVideo.addEventListener("error", function () {
-        videoStatus.textContent = "video.mp4 bulunamadı veya tarayıcı codec'i desteklemiyor.";
+        giftVideo.style.display = "none";
+        if (videoMissing) videoMissing.style.display = "block";
+        videoStatus.textContent = "video.mp4 yayın kökünde bulunamadı (404).";
       });
     }
 
