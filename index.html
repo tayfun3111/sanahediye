@@ -339,8 +339,6 @@
 
     <section class="section-card">
       <h2 class="section-title">Aşk Kuponları</h2>
-      section class="section-card">
-      <h2 class="section-title">Aşk Kuponları</h2>
       <p class="section-sub">İstediğin zaman kullan ama her biri sadece bir kez geçerli</p>
       <div class="coupons-grid">
         <div class="coupon" onclick="useCoupon(this)">
@@ -365,6 +363,7 @@
         </div>
       </div>
     </section>
+
     <section class="section-card forgive-box" id="forgiveSection">
       <h2 class="forgive-title">Beni affeder misin?</h2>
       <div class="btn-stage" id="btnStage">
@@ -432,4 +431,21 @@
         var r = 0.5 + rand() * 1.6;
         var alpha = 0.25 + rand() * 0.75;
         ctx.fillStyle = i % 9 === 0 ? "rgba(232,201,149," + alpha + ")" : "rgba(255,245,235," + alpha + ")";
-        ctx.begin
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    window.addEventListener("resize", function () {
+      if (document.body.classList.contains("opened")) drawBirthSky();
+    });
+
+    var giftVideo = document.getElementById("giftVideo");
+    var videoMissing = document.getElementById("videoMissing");
+    var videoStatus = document.getElementById("videoStatus");
+    if (giftVideo && videoStatus) {
+      giftVideo.addEventListener("loadedmetadata", function () {
+        giftVideo.style.display = "block";
+        if (videoMissing) videoMissing.style.display = "none";
+        videoStatus.textContent = "Video hazır — oynatmak için dokun.";
+      });
