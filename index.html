@@ -51,6 +51,7 @@
 
     .envelope-btn {
       position: relative;
+      z-index: 5;
       width: 260px;
       height: 170px;
       background: linear-gradient(145deg, #f5ebe1, #e8d8c8);
@@ -113,6 +114,9 @@
       margin: 0 auto;
       padding: 40px 20px 96px;
     }
+
+    body.opened #intro-screen { display: none; }
+    body.opened #main-content { display: block; }
 
     .couple-header { text-align: center; margin-bottom: 32px; }
     .couple-names { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5.5vw, 3.5rem); font-weight: 700; }
@@ -180,4 +184,79 @@
     .music-wrap { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #0b090a; }
     .music-wrap iframe { width: 100%; height: 200px; border: 0; display: block; }
 
-    .coupons-grid { display: grid
+    .coupons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .coupon { border: 1.5px dashed rgba(224, 109, 131, 0.55); background: var(--accent-soft); border-radius: 16px; padding: 18px; cursor: pointer; }
+    .coupon h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
+    .coupon p { font-size: 13px; color: var(--muted); }
+    .coupon-status { display: inline-block; margin-top: 10px; font-size: 11px; color: var(--gold); font-weight: 600; }
+    .coupon.used { opacity: 0.48; border-style: solid; }
+
+    .forgive-box { text-align: center; padding: 38px 24px; position: relative; min-height: 240px; }
+    .forgive-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 24px; }
+    .btn-stage { position: relative; height: 110px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .btn-yes, .btn-no { padding: 13px 32px; border-radius: 999px; font-size: 16px; font-weight: 600; border: none; cursor: pointer; touch-action: manipulation; }
+    .btn-yes { background: linear-gradient(135deg, #e06d83, #b83b56); color: #fff; }
+    .btn-no { background: rgba(255, 255, 255, 0.1); color: var(--text); border: 1px solid var(--border); position: relative; }
+    .accepted-box { display: none; margin-top: 16px; }
+    .accepted-box h3 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--accent); margin-bottom: 8px; }
+    .accepted-forever { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 560px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="intro-screen">
+    <span class="intro-kicker">Küçük bir sürpriz</span>
+    <h1 class="intro-title">Sana bir hediye var</h1>
+    <div class="intro-name">Açelya</div>
+    <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Mektubu aç" onclick="openLetter()">
+      <div class="wax-seal">T&amp;A</div>
+      <span class="envelope-hint">Mektubu Aç</span>
+    </button>
+  </section>
+
+  <main id="main-content">
+    <header class="couple-header">
+      <h1 class="couple-names">Tayfun <span class="amp">&amp;</span> Açelya</h1>
+      <p class="since-label">11 Ekim 2026 · 12:23’ten beri geçen süre</p>
+      <div class="counter-grid" aria-live="polite">
+        <div class="counter-box"><span class="counter-num" id="days">0</span><span class="counter-unit">Gün</span></div>
+        <div class="counter-box"><span class="counter-num" id="hours">00</span><span class="counter-unit">Saat</span></div>
+        <div class="counter-box"><span class="counter-num" id="minutes">00</span><span class="counter-unit">Dakika</span></div>
+        <div class="counter-box"><span class="counter-num" id="seconds">00</span><span class="counter-unit">Saniye</span></div>
+      </div>
+    </header>
+
+    <article class="letter-paper" id="apology-letter">
+      <h2 class="letter-heading">Özür Mektubum</h2>
+      <p>
+        Sevgilim, özür dilerim. Seni kırdığımı, incittiğimi biliyorum ve bunun ağırlığı içimde.
+        Bütün kusurlarıma rağmen bana sabrettiğin, beni büyüttüğün ve elimi bırakmadığın için sana minnettarım.
+        Bu sadece bir cümle değil; seni gerçekten duyan, anlayan ve kıymetini bilen adam olacağım.
+        Seni dün de seviyordum, bugün de, nefesim yettiğince seveceğim.
+      </p>
+      <div class="letter-sign">Sevgiyle<br />Tayfun</div>
+    </article>
+
+    <section class="section-card">
+      <h2 class="section-title">En Sevdiğim Şeyler</h2>
+      <ul class="fav-list">
+        <li><span class="fav-dot"></span><span>Bana kızamayışın</span></li>
+        <li><span class="fav-dot"></span><span>Sonsuz sabrın</span></li>
+        <li><span class="fav-dot"></span><span>Beni sevişin</span></li>
+        <li><span class="fav-dot"></span><span>Beni affetmen (umarım bugün de)</span></li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
+      <p class="section-sub">Edirne · 30 Eylül 2004</p>
+      <div class="birth-sky">
+        <canvas id="birthSkyCanvas" aria-hidden="true"></canvas>
+        <iframe
+          title="30 Eylül 2004 Edirne gece gökyüzü"
+          src="
