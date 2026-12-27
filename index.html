@@ -148,7 +148,7 @@
     .fav-list li { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
     .fav-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
-    .birth-sky { min-height: 240px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(155deg, #030713, #071329 52%, #020611); border: 1px solid rgba(216,178,124,.35); }
+    .birth-sky { min-height: 430px; border-radius: 18px; overflow: hidden; background: #030713; border: 1px solid rgba(216,178,124,.35); }\n    .birth-sky iframe { display: block; width: 100%; height: 430px; border: 0; background: #030713; }\n    .sky-note { margin-top: 12px; color: var(--muted); font-size: 12px; text-align: center; }\n    .sky-note a { color: var(--gold); }
     .sky-caption { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 24px; }
     .sky-date { color: #e8c995; letter-spacing: .3em; font-size: 11px; }
     .sky-caption strong { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 8vw, 4.2rem); color: #fff1dc; }
@@ -254,12 +254,17 @@
       <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
       <p class="section-sub">Edirne · 30 Eylül 2004 · 21.00</p>
       <div class="birth-sky">
-        <div class="sky-caption">
-          <span class="sky-date">30 · 09 · 2004</span>
-          <strong>Açelya</strong>
-          <span>Sen doğduğun gece, gökyüzüne bir yıldız daha eklendi.</span>
-        </div>
+        <iframe
+          title="30 Eylül 2004 saat 21.00 Edirne gece gökyüzü"
+          src="https://stellarium-web.org/?date=2004-09-30T18%3A00%3A00Z&amp;lat=41.67719&amp;lng=26.55597&amp;elev=62"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
       </div>
+      <p class="sky-note">
+        30 Eylül 2004 · 21.00 · Edirne (yerel saat).
+        <a href="https://stellarium-web.org/?date=2004-09-30T18%3A00%3A00Z&amp;lat=41.67719&amp;lng=26.55597&amp;elev=62" target="_blank" rel="noopener">Gökyüzünü ayrı sekmede aç ↗</a>
+      </p>
     </section>
 
     <section class="section-card">
@@ -449,7 +454,7 @@
       "Senin mutluluğun benim için çok kıymetli.",
       "Bana kattığın güzel duyguları seviyorum.",
       "Varlığın bile bazen her şeye yetiyor.",
-      "Bana cocam dediğinde dünya bir yana sen bir yana.",
+      "Seninle susmak bile güzel.",
       "İçten kahkahalarını duymayı seviyorum.",
       "Bana ilham verdiğin için seni seviyorum.",
       "Her gün biraz daha tanımayı seviyorum.",
@@ -459,29 +464,29 @@
       "Birlikte aşacağımız zorluklara inanmayı seviyorum.",
       "Bana güzel şeylerin mümkün olduğunu hatırlatıyorsun.",
       "En güzel anılarımda senin de olmanı istiyorum.",
-      "Bana çocukmuşum gibi davranman bile çok hoşuma gidiyor.",
+      "Seninle sıradan bir yürüyüş bile unutulmaz olabilir.",
       "Heyecanını ve enerjini seviyorum.",
       "Bir şey anlatırken gözlerinin parlamasını seviyorum.",
       "Senin fikirlerini dinlemeyi seviyorum.",
       "Hayata kendine özgü bakışını seviyorum.",
       "Bana yakın hissettirdiğin için seni seviyorum.",
       "Her şeyin ötesinde, sen olduğun için seni seviyorum.",
-      "Bana kombin yapman.",
+      "Seninle gülümsemek çok kolay.",
       "İyi günlerimi daha güzel yapıyorsun.",
       "Zor günlerde bile sevginin değerini hatırlatıyorsun.",
       "Birlikte büyüyebileceğimize inanıyorum.",
       "Seninle yeni yerler keşfetme düşüncesini seviyorum.",
       "Paylaştığımız küçücük anları bile saklamak istiyorum.",
-      "Seni ailemden saymayı seviyorum.",
+      "İsmini kalbimde özel bir yere koydum.",
       "Seninle kurduğum bağ benim için çok değerli.",
-      "Eskişehire geleceğin günleri saymak benim için ap ayrı bir şey.",
+      "Birlikte öğrenmeyi ve gelişmeyi seviyorum.",
       "Bana sevginin emek olduğunu hatırlatıyorsun.",
       "İçten bir sarılmanın hayalini bile seviyorum.",
       "Seninle geleceğe umutla bakıyorum.",
-      "Seninle saatlerce facetime konuşmaya bayılıyorum.",
+      "Her hâlinde kendine has bir güzellik var.",
       "Hayatımda oluşun için minnettarım.",
       "Seninle paylaştığım anların kıymetini biliyorum.",
-      "Plansız geçen her şeyi seviyorum.",
+      "Birlikte yeni başlangıçlar yapma fikrini seviyorum.",
       "Senin yanında daha cesur hissediyorum.",
       "Kalbime dokunmayı başarıyorsun.",
       "Seninle aynı şarkıyı dinlemeyi bile seviyorum.",
@@ -502,7 +507,7 @@
       "Sana duyduğum sevgi kelimelere sığmıyor.",
       "Bana en güzel duyguların yanında güveni de hissettiriyorsun.",
       "Seninle paylaştığım her küçük anı değerli buluyorum.",
-      "Her şeye tamam demen beni çok mutlu ediyor.",
+      "Senin gülüşün benim en sevdiğim manzaralardan biri.",
       "Hayatımda olduğun için kendimi çok şanslı hissediyorum.",
       "Çünkü bütün bu nedenlerin sonunda, seni sadece sen olduğun için seviyorum."
 ];
