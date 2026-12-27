@@ -43,36 +43,14 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      position: relative;
-      z-index: 10;
     }
 
-    .intro-kicker {
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .intro-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .intro-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-      color: var(--accent);
-      margin-bottom: 34px;
-    }
+    .intro-kicker { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .intro-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; margin-bottom: 6px; }
+    .intro-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(2.2rem, 5.5vw, 3.6rem); color: var(--accent); margin-bottom: 34px; }
 
     .envelope-btn {
       position: relative;
-      z-index: 20;
       width: 260px;
       height: 170px;
       background: linear-gradient(145deg, #f5ebe1, #e8d8c8);
@@ -87,8 +65,6 @@
       overflow: hidden;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     .envelope-btn::before {
@@ -138,30 +114,16 @@
       padding: 40px 20px 96px;
     }
 
-    body.opened #intro-screen { display: none !important; }
-    body.opened #main-content { display: block !important; }
+    body.opened #intro-screen { display: none; }
+    body.opened #main-content { display: block; }
 
     .couple-header { text-align: center; margin-bottom: 32px; }
     .couple-names { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5.5vw, 3.5rem); font-weight: 700; }
     .couple-names .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--accent); margin: 0 10px; }
     .since-label { color: var(--muted); font-size: 14px; margin-top: 8px; }
 
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 22px auto 32px;
-      max-width: 620px;
-    }
-
-    .counter-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 10px;
-      text-align: center;
-    }
-
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px auto 32px; max-width: 620px; }
+    .counter-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 10px; text-align: center; }
     .counter-num { display: block; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 700; color: var(--accent); }
     .counter-unit { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-top: 6px; display: block; }
 
@@ -172,20 +134,13 @@
       padding: 32px 28px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
       margin-bottom: 26px;
-      display: block;
     }
 
+    .letter-heading { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #8f2238; margin-bottom: 12px; }
     .letter-paper p { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; line-height: 1.75; font-weight: 500; }
     .letter-sign { margin-top: 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; font-weight: 700; color: #8f2238; }
 
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 24px;
-      margin-bottom: 26px;
-    }
-
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px; margin-bottom: 26px; }
     .section-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; margin-bottom: 10px; }
     .section-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 
@@ -193,18 +148,8 @@
     .fav-list li { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
     .fav-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
-    .birth-sky {
-      min-height: 240px;
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      border-radius: 18px;
-      background: linear-gradient(155deg, #030713, #071329 52%, #020611);
-      border: 1px solid rgba(216,178,124,.35);
-    }
-
-    .sky-caption { z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 24px; }
+    .birth-sky { min-height: 240px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(155deg, #030713, #071329 52%, #020611); border: 1px solid rgba(216,178,124,.35); }
+    .sky-caption { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 24px; }
     .sky-date { color: #e8c995; letter-spacing: .3em; font-size: 11px; }
     .sky-caption strong { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 8vw, 4.2rem); color: #fff1dc; }
     .sky-caption span:last-child { color: #e9dce8; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; }
@@ -285,6 +230,7 @@
     </header>
 
     <article class="letter-paper" id="apology-letter">
+      <h2 class="letter-heading">Özür Mektubum</h2>
       <p>
         Sevgilim, özür dilerim. Seni kırdığımı, incittiğimi biliyorum ve bunun ağırlığı içimde.
         Bütün kusurlarıma rağmen bana sabrettiğin, beni büyüttüğün ve elimi bırakmadığın için sana minnettarım.
@@ -356,7 +302,7 @@
       <p class="section-sub">Oynat tuşuna basarak izleyebilirsin</p>
       <div class="video-wrap">
         <video id="giftVideo" controls playsinline preload="auto">
-          <source src="./video.mp4?v=20261227j" type="video/mp4" />
+          <source src="./video.mp4?v=20261227k" type="video/mp4" />
           Tarayıcın video oynatmayı desteklemiyor.
         </video>
         <div class="video-missing" id="videoMissing">
@@ -410,26 +356,132 @@
   </div>
 
   <script>
-    (function () {
-      var opened = false;
-      function openEnvelope(e) {
-        if (opened) return;
-        opened = true;
-        if (e && e.cancelable) e.preventDefault();
+    var openBtn = document.getElementById("openLetterBtn");
+    if (openBtn) {
+      openBtn.addEventListener("click", function () {
         document.body.classList.add("opened");
-        var intro = document.getElementById("intro-screen");
-        var main = document.getElementById("main-content");
-        var letter = document.getElementById("apology-letter");
-        if (intro) intro.style.display = "none";
-        if (main) main.style.display = "block";
-        if (letter) letter.style.display = "block";
         window.scrollTo(0, 0);
-      }
+      });
+    }
 
-      var openBtn = document.getElementById("openLetterBtn");
-      if (openBtn) {
-        openBtn.addEventListener("click", openEnvelope);
-        openBtn.addEventListener("touchend", function (e) {
-          openEnvelope(e);
-        }, { passive: false });
+    var giftVideo = document.getElementById("giftVideo");
+    var videoMissing = document.getElementById("videoMissing");
+    var videoStatus = document.getElementById("videoStatus");
+    if (giftVideo && videoStatus) {
+      giftVideo.addEventListener("loadedmetadata", function () {
+        giftVideo.style.display = "block";
+        if (videoMissing) videoMissing.style.display = "none";
+        videoStatus.textContent = "Video hazır — oynatmak için dokun.";
+      });
+      giftVideo.addEventListener("error", function () {
+        giftVideo.style.display = "none";
+        if (videoMissing) videoMissing.style.display = "block";
+        videoStatus.textContent = "video.mp4 yayın kökünde bulunamadı (404).";
+      });
+    }
+
+    function openLightbox(src) {
+      var lb = document.getElementById("lightbox");
+      var img = document.getElementById("lightboxImage");
+      if (!lb || !img || !src) return;
+      img.src = src + "?t=" + Date.now();
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      var lb = document.getElementById("lightbox");
+      if (lb) lb.classList.remove("open");
+    }
+
+    var startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
+    function updateCounter() {
+      var diff = Math.max(0, Date.now() - startDate);
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    var reasonsBase = [
+      "Gülüşün odadaki tüm gerginliği siliyor.",
+      "Bana gösterdiğin sabır paha biçilemez.",
+      "Sesini duyduğum an günüm değişiyor.",
+      "Kızdığında bile içindeki iyilik belli oluyor.",
+      "Elini tuttuğumda yerim sağlamlaşıyor.",
+      "Küçük detayları hatırlaman beni çok etkiliyor.",
+      "Yanımda susarken bile rahat hissediyorum.",
+      "Beni olduğum gibi kabul etmen çok kıymetli.",
+      "Gözlerinin içi güldüğünde dünya duruyor.",
+      "Bana iyi bir insan olma isteği veriyorsun."
+    ];
+    var reasonsPool = [];
+    function refillReasons() {
+      reasonsPool = [];
+      for (var i = 1; i <= 100; i++) {
+        reasonsPool.push({ num: i, text: reasonsBase[(i - 1) % reasonsBase.length] });
       }
+    }
+    refillReasons();
+
+    function drawReason() {
+      if (!reasonsPool.length) {
+        refillReasons();
+        var finishEl = document.getElementById("reasonFinish");
+        if (finishEl) finishEl.hidden = true;
+      }
+      var idx = Math.floor(Math.random() * reasonsPool.length);
+      var item = reasonsPool.splice(idx, 1)[0];
+      var drawn = 100 - reasonsPool.length;
+      document.getElementById("reasonNumber").textContent = "Sebep #" + item.num;
+      document.getElementById("reasonText").textContent = item.text;
+      document.getElementById("reasonProgress").textContent = drawn + " / 100 sebep çekildi.";
+      if (!reasonsPool.length) {
+        var finish = document.getElementById("reasonFinish");
+        if (finish) finish.hidden = false;
+      }
+    }
+
+    function useCoupon(el) {
+      if (!el || el.classList.contains("used")) return;
+      el.classList.add("used");
+      var st = el.querySelector(".coupon-status");
+      if (st) st.textContent = "Kullanıldı ✓";
+    }
+
+    var noBtn = document.getElementById("noBtn");
+    var stage = document.getElementById("btnStage");
+    var noClicks = 0;
+
+    function dodgeNo(e) {
+      if (e) e.preventDefault();
+      if (!noBtn || !stage) return;
+      noClicks += 1;
+      if (noClicks >= 3) {
+        noBtn.style.display = "none";
+        return;
+      }
+      var sr = stage.getBoundingClientRect();
+      var br = noBtn.getBoundingClientRect();
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.floor(Math.random() * Math.max(10, sr.width - br.width - 10)) + "px";
+      noBtn.style.top = Math.floor(Math.random() * Math.max(10, sr.height - br.height - 10)) + "px";
+    }
+
+    if (noBtn) {
+      noBtn.addEventListener("touchstart", dodgeNo, { passive: false });
+      noBtn.addEventListener("click", dodgeNo);
+    }
+
+    var yesBtn = document.getElementById("yesBtn");
+    if (yesBtn) {
+      yesBtn.addEventListener("click", function () {
+        document.getElementById("todayDateText").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+        stage.style.display = "none";
+        document.getElementById("acceptedBox").style.display = "block";
+      });
+    }
+  </script>
+</body>
+</html>
