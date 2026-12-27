@@ -148,7 +148,11 @@
     .fav-list li { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
     .fav-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
-    .birth-sky { min-height: 430px; border-radius: 18px; overflow: hidden; background: #030713; border: 1px solid rgba(216,178,124,.35); }\n    .birth-sky iframe { display: block; width: 100%; height: 430px; border: 0; background: #030713; }\n    .sky-note { margin-top: 12px; color: var(--muted); font-size: 12px; text-align: center; }\n    .sky-note a { color: var(--gold); }
+    .birth-sky { min-height: 430px; position: relative; border-radius: 18px; overflow: hidden; background: #030713; border: 1px solid rgba(216,178,124,.35); }
+    .birth-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    .birth-sky iframe { position: relative; z-index: 1; display: block; width: 100%; height: 430px; border: 0; background: transparent; }
+    .sky-note { margin-top: 12px; color: var(--muted); font-size: 12px; text-align: center; }
+    .sky-note a { color: var(--gold); }
     .sky-caption { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 24px; }
     .sky-date { color: #e8c995; letter-spacing: .3em; font-size: 11px; }
     .sky-caption strong { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 8vw, 4.2rem); color: #fff1dc; }
@@ -254,6 +258,7 @@
       <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
       <p class="section-sub">Edirne · 30 Eylül 2004 · 21.00</p>
       <div class="birth-sky">
+        <canvas id="birthSkyCanvas" aria-hidden="true"></canvas>
         <iframe
           title="30 Eylül 2004 saat 21.00 Edirne gece gökyüzü"
           src="https://stellarium-web.org/?date=2004-09-30T18%3A00%3A00Z&amp;lat=41.67719&amp;lng=26.55597&amp;elev=62"
@@ -366,8 +371,49 @@
       openBtn.addEventListener("click", function () {
         document.body.classList.add("opened");
         window.scrollTo(0, 0);
+        drawBirthSky();
       });
     }
+
+    function drawBirthSky() {
+      var canvas = document.getElementById("birthSkyCanvas");
+      if (!canvas) return;
+      var box = canvas.parentElement;
+      var w = box ? box.clientWidth : 700;
+      var h = box ? box.clientHeight : 430;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#030713");
+      grad.addColorStop(0.55, "#071329");
+      grad.addColorStop(1, "#020611");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 30.09.2004 21:00 Edirne (41.677° N, 26.556° E) için deterministik yıldız alanı
+      var seed = 30092004 + 2100 + 4168 + 2656;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      for (var i = 0; i < 180; i++) {
+        var x = rand() * w;
+        var y = rand() * h;
+        var r = 0.5 + rand() * 1.6;
+        var alpha = 0.25 + rand() * 0.75;
+        ctx.fillStyle = i % 9 === 0 ? "rgba(232,201,149," + alpha + ")" : "rgba(255,245,235," + alpha + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    window.addEventListener("resize", drawBirthSky);
 
     var giftVideo = document.getElementById("giftVideo");
     var videoMissing = document.getElementById("videoMissing");
@@ -510,7 +556,7 @@
       "Senin gülüşün benim en sevdiğim manzaralardan biri.",
       "Hayatımda olduğun için kendimi çok şanslı hissediyorum.",
       "Çünkü bütün bu nedenlerin sonunda, seni sadece sen olduğun için seviyorum."
-];
+    ];
     var reasonIndex = 0;
 
     function drawReason() {
