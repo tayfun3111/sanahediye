@@ -43,6 +43,8 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
+      position: relative;
+      z-index: 10;
     }
 
     .intro-kicker { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
@@ -51,6 +53,7 @@
 
     .envelope-btn {
       position: relative;
+      z-index: 20;
       width: 260px;
       height: 170px;
       background: linear-gradient(145deg, #f5ebe1, #e8d8c8);
@@ -114,8 +117,8 @@
       padding: 40px 20px 96px;
     }
 
-    body.opened #intro-screen { display: none; }
-    body.opened #main-content { display: block; }
+    body.opened #intro-screen { display: none !important; }
+    body.opened #main-content { display: block !important; }
 
     .couple-header { text-align: center; margin-bottom: 32px; }
     .couple-names { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5.5vw, 3.5rem); font-weight: 700; }
@@ -216,7 +219,7 @@
     <span class="intro-kicker">Küçük bir sürpriz</span>
     <h1 class="intro-title">Sana bir hediye var</h1>
     <div class="intro-name">Açelya</div>
-    <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Mektubu aç">
+    <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Mektubu aç" onclick="openEnvelope()">
       <div class="wax-seal">T&amp;A</div>
       <span class="envelope-hint">Mektubu Aç</span>
     </button>
@@ -368,13 +371,14 @@
   </div>
 
   <script>
-    var openBtn = document.getElementById("openLetterBtn");
-    if (openBtn) {
-      openBtn.addEventListener("click", function () {
-        document.body.classList.add("opened");
-        window.scrollTo(0, 0);
-        drawBirthSky();
-      });
+    function openEnvelope() {
+      document.body.classList.add("opened");
+      var intro = document.getElementById("intro-screen");
+      var main = document.getElementById("main-content");
+      if (intro) intro.style.display = "none";
+      if (main) main.style.display = "block";
+      window.scrollTo(0, 0);
+      try { drawBirthSky(); } catch (err) {}
     }
 
     function drawBirthSky() {
@@ -399,178 +403,4 @@
 
       var seed = 30092004 + 2100 + 4168 + 2656;
       function rand() {
-        seed = (seed * 1664525 + 1013904223) % 4294967296;
-        return seed / 4294967296;
-      }
-
-      for (var i = 0; i < 180; i++) {
-        var x = rand() * w;
-        var y = rand() * h;
-        var r = 0.5 + rand() * 1.6;
-        var alpha = 0.25 + rand() * 0.75;
-        ctx.fillStyle = i % 9 === 0 ? "rgba(232,201,149," + alpha + ")" : "rgba(255,245,235," + alpha + ")";
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    window.addEventListener("resize", drawBirthSky);
-
-    var giftVideo = document.getElementById("giftVideo");
-    var videoMissing = document.getElementById("videoMissing");
-    var videoStatus = document.getElementById("videoStatus");
-    if (giftVideo && videoStatus) {
-      giftVideo.addEventListener("loadedmetadata", function () {
-        giftVideo.style.display = "block";
-        if (videoMissing) videoMissing.style.display = "none";
-        videoStatus.textContent = "Video hazır — oynatmak için dokun.";
-      });
-      giftVideo.addEventListener("error", function () {
-        giftVideo.style.display = "none";
-        if (videoMissing) videoMissing.style.display = "block";
-        videoStatus.textContent = "video.mp4 yayın kökünde bulunamadı (404).";
-      });
-    }
-
-    function openLightbox(src) {
-      var lb = document.getElementById("lightbox");
-      var img = document.getElementById("lightboxImage");
-      if (!lb || !img || !src) return;
-      img.src = src + "?t=" + Date.now();
-      lb.classList.add("open");
-    }
-
-    function closeLightbox() {
-      var lb = document.getElementById("lightbox");
-      if (lb) lb.classList.remove("open");
-    }
-
-    var startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
-    function updateCounter() {
-      var diff = Math.max(0, Date.now() - startDate);
-      document.getElementById("days").textContent = Math.floor(diff / 86400000);
-      document.getElementById("hours").textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
-    }
-    updateCounter();
-    setInterval(updateCounter, 1000);
-
-    var reasons = [
-      "Gülüşün en sıradan günü bile güzelleştiriyor.",
-      "Sesini duyduğumda içim huzurla doluyor.",
-      "Gözlerine baktığımda kendimi kaybediyorum.",
-      "Yanımdayken dünya biraz daha güzel geliyor.",
-      "Varlığın bana kendimi şanslı hissettiriyor.",
-      "En küçük hâllerin bile kalbime dokunuyor.",
-      "Bir mesajın bile yüzümde kocaman bir gülümseme oluşturuyor.",
-      "Seninle konuşmak günün en güzel anlarından biri.",
-      "Kalbinin güzelliği yüzüne yansıyor.",
-      "Hayatıma kattığın mutluluk için seni seviyorum.",
-      "Senin yanında kendim olabiliyorum.",
-      "Bana umut verdiğin için seni seviyorum.",
-      "Bakışlarında kaybolmayı seviyorum.",
-      "Birlikte kurduğumuz hayalleri seviyorum.",
-      "Adını görmek bile içimi kıpır kıpır yapıyor.",
-      "Mutlu olduğunda benim de içim mutlulukla doluyor.",
-      "Üzüldüğünde yanında olmak istiyorum.",
-      "Seninle en basit anlar bile özel.",
-      "İçtenliğin kalbime iyi geliyor.",
-      "Her gün seni yeniden sevmek için bir sebep buluyorum.",
-      "Sabırlı oluşun bana çok şey öğretiyor.",
-      "Bana kendimi değerli hissettiriyorsun.",
-      "Gülüşünü tekrar tekrar görmek istiyorum.",
-      "Sesindeki sıcaklığı seviyorum.",
-      "Seninle gelecek hayali kurmak güzel.",
-      "Yanımda olmasan bile aklımda olmanı seviyorum.",
-      "Birlikte gülebilmeyi seviyorum.",
-      "Küçük şeylerden mutlu oluşunu seviyorum.",
-      "Düşünceli davranışların kalbime dokunuyor.",
-      "Seninle geçen zamanın nasıl aktığını anlamıyorum.",
-      "İyi ki yollarımız kesişmiş diyorum.",
-      "Hayatıma renk kattığın için seni seviyorum.",
-      "Bir bakışınla bütün günümü güzelleştirebiliyorsun.",
-      "Yanında kendimi evimde gibi hissediyorum.",
-      "Hayallerini ve hedeflerini seviyorum.",
-      "Güçlü duruşuna hayranım.",
-      "İçindeki çocuğu kaybetmemeni seviyorum.",
-      "Seninle konuşurken zamanın durmasını istiyorum.",
-      "Her hâlinle ayrı güzelsin.",
-      "Kalbimde sana ait çok özel bir yer var.",
-      "Birlikte yeni anılar biriktirme fikrini seviyorum.",
-      "Senin mutluluğun benim için çok kıymetli.",
-      "Bana kattığın güzel duyguları seviyorum.",
-      "Varlığın bile bazen her şeye yetiyor.",
-      "Seninle susmak bile güzel.",
-      "İçten kahkahalarını duymayı seviyorum.",
-      "Bana ilham verdiğin için seni seviyorum.",
-      "Her gün biraz daha tanımayı seviyorum.",
-      "Farkında olmadan bile beni mutlu ediyorsun.",
-      "Seninle aynı hayale bakabilmeyi seviyorum.",
-      "Kalbinin inceliğini seviyorum.",
-      "Birlikte aşacağımız zorluklara inanmayı seviyorum.",
-      "Bana güzel şeylerin mümkün olduğunu hatırlatıyorsun.",
-      "En güzel anılarımda senin de olmanı istiyorum.",
-      "Seninle sıradan bir yürüyüş bile unutulmaz olabilir.",
-      "Heyecanını ve enerjini seviyorum.",
-      "Bir şey anlatırken gözlerinin parlamasını seviyorum.",
-      "Senin fikirlerini dinlemeyi seviyorum.",
-      "Hayata kendine özgü bakışını seviyorum.",
-      "Bana yakın hissettirdiğin için seni seviyorum.",
-      "Her şeyin ötesinde, sen olduğun için seni seviyorum.",
-      "Seninle gülümsemek çok kolay.",
-      "İyi günlerimi daha güzel yapıyorsun.",
-      "Zor günlerde bile sevginin değerini hatırlatıyorsun.",
-      "Birlikte büyüyebileceğimize inanıyorum.",
-      "Seninle yeni yerler keşfetme düşüncesini seviyorum.",
-      "Paylaştığımız küçücük anları bile saklamak istiyorum.",
-      "İsmini kalbimde özel bir yere koydum.",
-      "Seninle kurduğum bağ benim için çok değerli.",
-      "Birlikte öğrenmeyi ve gelişmeyi seviyorum.",
-      "Bana sevginin emek olduğunu hatırlatıyorsun.",
-      "İçten bir sarılmanın hayalini bile seviyorum.",
-      "Seninle geleceğe umutla bakıyorum.",
-      "Her hâlinde kendine has bir güzellik var.",
-      "Hayatımda oluşun için minnettarım.",
-      "Seninle paylaştığım anların kıymetini biliyorum.",
-      "Birlikte yeni başlangıçlar yapma fikrini seviyorum.",
-      "Senin yanında daha cesur hissediyorum.",
-      "Kalbime dokunmayı başarıyorsun.",
-      "Seninle aynı şarkıyı dinlemeyi bile seviyorum.",
-      "Birlikte gülüp geçtiğimiz şeyleri hatırlamayı seviyorum.",
-      "Her konuşmamızdan sonra yüzümde bir tebessüm kalıyor.",
-      "Senin benzersiz oluşunu seviyorum.",
-      "Bana kendimi olduğum gibi kabul ettiriyorsun.",
-      "Birlikte sessizce oturabilmenin güzelliğini seviyorum.",
-      "Seninle paylaşacak daha çok hikâyemiz olsun istiyorum.",
-      "İçimde güzel duygular uyandırıyorsun.",
-      "Birlikte geçireceğimiz günleri heyecanla bekliyorum.",
-      "Senin varlığın dünyamı güzelleştiriyor.",
-      "Kalbimin sana yönelmesini seviyorum.",
-      "Her gün sana teşekkür etmek için yeni bir neden buluyorum.",
-      "Seninle hayatın küçük mucizelerini fark ediyorum.",
-      "Birlikte aşka emek vermeyi seviyorum.",
-      "Seninle kurduğum her güzel hayali seviyorum.",
-      "Sana duyduğum sevgi kelimelere sığmıyor.",
-      "Bana en güzel duyguların yanında güveni de hissettiriyorsun.",
-      "Seninle paylaştığım her küçük anı değerli buluyorum.",
-      "Senin gülüşün benim en sevdiğim manzaralardan biri.",
-      "Hayatımda olduğun için kendimi çok şanslı hissediyorum.",
-      "Çünkü bütün bu nedenlerin sonunda, seni sadece sen olduğun için seviyorum."
-    ];
-    var reasonIndex = 0;
-
-    function drawReason() {
-      if (reasonIndex >= reasons.length) return;
-
-      var item = reasons[reasonIndex];
-      reasonIndex += 1;
-
-      document.getElementById("reasonNumber").textContent = "Sebep #" + reasonIndex;
-      document.getElementById("reasonText").textContent = item;
-      document.getElementById("reasonProgress").textContent = reasonIndex + " / 100 sebep gösterildi.";
-
-      if (reasonIndex === reasons.length) {
-        document.getElementById("reasonFinish").hidden = false;
-        var button = document.getElementById("drawReasonBtn");
-        button.
+        seed = (seed * 1664525 + 1013904223)
