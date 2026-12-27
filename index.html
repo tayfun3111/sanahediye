@@ -286,11 +286,252 @@
 
     <article class="letter-paper" id="apology-letter">
       <p>
-        Sevgilim, özür dilerim.Seni kırdığım,incittiğimi biliyorum ve bunun ağırlığı içimde. Bütün kusurlarıma rağmen bana sabrettiğin, beni büyüttüğün ve elimi bırakmadığın için sana minnettarım. Bu sadece bir cümle değil; seni gerçekten duyan, anlayan ve kıymetini bilen adam olacağım. Bu sadece bir cümle değil; seni gerçekten duyan, anlayan ve kıymetini bilen adam olacağım. Seni dün de seviyordum bugün de, nefesimin yettiğince seveceğim.
+        Sevgilim, özür dilerim. Seni kırdığımı, incittiğimi biliyorum ve bunun ağırlığı içimde.
+        Bütün kusurlarıma rağmen bana sabrettiğin, beni büyüttüğün ve elimi bırakmadığın için sana minnettarım.
+        Bu sadece bir cümle değil; seni gerçekten duyan, anlayan ve kıymetini bilen adam olacağım.
+        Seni dün de seviyordum, bugün de, nefesim yettiğince seveceğim.
       </p>
       <div class="letter-sign">Sevgiyle<br />Tayfun</div>
     </article>
 
     <section class="section-card">
       <h2 class="section-title">En Sevdiğim Şeyler</h2>
-      <ul class="fav-list
+      <ul class="fav-list">
+        <li><span class="fav-dot"></span><span>Bana kızamayışın</span></li>
+        <li><span class="fav-dot"></span><span>Sonsuz sabrın</span></li>
+        <li><span class="fav-dot"></span><span>Beni sevişin</span></li>
+        <li><span class="fav-dot"></span><span>Beni affetmen (umarım bugün de)</span></li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Açelya'nın Yıldızları ✨</h2>
+      <p class="section-sub">Edirne · 30 Eylül 2004 · 21.00</p>
+      <div class="birth-sky">
+        <div class="sky-caption">
+          <span class="sky-date">30 · 09 · 2004</span>
+          <strong>Açelya</strong>
+          <span>Sen doğduğun gece, gökyüzüne bir yıldız daha eklendi.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Seni Sevmemin 100 Sebebi 💌</h2>
+      <div class="reasons-jar-wrap">
+        <div class="reason-paper" id="reasonPaper" aria-live="polite">
+          <span class="reason-number" id="reasonNumber">Sana özel</span>
+          <p id="reasonText">Her dokunuşunda kalbimden bir sebep çıkacak...</p>
+        </div>
+        <button class="btn-yes" id="drawReasonBtn" type="button">Bir sebep çek ❤️</button>
+        <p class="reason-progress" id="reasonProgress">100 güzel sebep seni bekliyor.</p>
+        <div class="reason-finish" id="reasonFinish" hidden><strong>100 sebebin hepsi bitti. ❤️</strong></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Fotoğraflarımız</h2>
+      <div class="photo-grid">
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto1.jpg')">
+          <div class="photo-fallback">foto1.jpg</div>
+          <img src="foto1.jpg" alt="Fotoğraf 1" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto2.jpg')">
+          <div class="photo-fallback">foto2.jpg</div>
+          <img src="foto2.jpg" alt="Fotoğraf 2" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto3.jpg')">
+          <div class="photo-fallback">foto3.jpg</div>
+          <img src="foto3.jpg" alt="Fotoğraf 3" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+        <div class="photo-item" role="button" tabindex="0" onclick="openLightbox('foto4.jpg')">
+          <div class="photo-fallback">foto4.jpg</div>
+          <img src="foto4.jpg" alt="Fotoğraf 4" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="videoSection">
+      <h2 class="section-title">Bizden Kısa Bir Video</h2>
+      <p class="section-sub">Oynat tuşuna basarak izleyebilirsin</p>
+      <div class="video-wrap">
+        <video id="giftVideo" controls playsinline preload="auto">
+          <source src="./video.mp4?v=20261227h" type="video/mp4" />
+          Tarayıcın video oynatmayı desteklemiyor.
+        </video>
+        <div class="video-missing" id="videoMissing">
+          <strong>video.mp4 henüz yayınlanmamış (404)</strong>
+          <span>`index.html` ile aynı klasöre `video.mp4` yükleyip Actions bitince bu alan otomatik oynatıcıya döner.</span>
+        </div>
+      </div>
+      <p class="video-status" id="videoStatus">video.mp4 kontrol ediliyor...</p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">İlk Buluştuğumuz Yer</h2>
+      <div class="map-wrap">
+        <iframe title="Edirne Otogarı Harita" loading="lazy" src="https://www.google.com/maps?q=Edirne%20Otogar%C4%B1&output=embed"></iframe>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Bizim İçin Çalsın</h2>
+      <div class="music-wrap">
+        <iframe title="Kıraç - Endamın Yeter" src="https://www.youtube.com/embed/QhwRyFdBN8Q" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Aşk Kuponları</h2>
+      <div class="coupons-grid">
+        <div class="coupon" onclick="useCoupon(this)"><h3>Sorgusuz Dinleme Hakkı</h3><p>Sözünü kesmeden seni dinleyeceğim.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+        <div class="coupon" onclick="useCoupon(this)"><h3>Haritada Nokta Atışı Hakkı</h3><p>Gösterdiğin yere itirazsız gidiş.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+        <div class="coupon" onclick="useCoupon(this)"><h3>Trip &amp; Naz Hakkı</h3><p>İtirazsız gönlünü alma kuponu.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+        <div class="coupon" onclick="useCoupon(this)"><h3>Sürpriz Gün Planı</h3><p>Tamamen senin için hazırlanan gün.</p><span class="coupon-status">Kullanmak için dokun</span></div>
+      </div>
+    </section>
+
+    <section class="section-card forgive-box" id="forgiveSection">
+      <h2 class="forgive-title">Beni affeder misin?</h2>
+      <div class="btn-stage" id="btnStage">
+        <button class="btn-yes" id="yesBtn" type="button">Evet</button>
+        <button class="btn-no" id="noBtn" type="button">Hayır</button>
+      </div>
+      <div class="accepted-box" id="acceptedBox">
+        <h3>Evet dedin ❤️</h3>
+        <p class="accepted-date" id="todayDateText"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Kapat" onclick="event.stopPropagation(); closeLightbox();">&times;</button>
+    <img id="lightboxImage" src="" alt="Büyütülmüş fotoğraf" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    (function () {
+      var opened = false;
+      function openEnvelope(e) {
+        if (opened) return;
+        opened = true;
+        if (e && e.cancelable) e.preventDefault();
+        document.body.classList.add("opened");
+        var intro = document.getElementById("intro-screen");
+        var main = document.getElementById("main-content");
+        var letter = document.getElementById("apology-letter");
+        if (intro) intro.style.display = "none";
+        if (main) main.style.display = "block";
+        if (letter) letter.style.display = "block";
+        window.scrollTo(0, 0);
+      }
+
+      var openBtn = document.getElementById("openLetterBtn");
+      if (openBtn) {
+        openBtn.addEventListener("click", openEnvelope);
+        openBtn.addEventListener("touchend", function (e) {
+          openEnvelope(e);
+        }, { passive: false });
+      }
+      window.openEnvelope = openEnvelope;
+    })();
+
+    var giftVideo = document.getElementById("giftVideo");
+    var videoMissing = document.getElementById("videoMissing");
+    var videoStatus = document.getElementById("videoStatus");
+    if (giftVideo && videoStatus) {
+      giftVideo.addEventListener("loadedmetadata", function () {
+        giftVideo.style.display = "block";
+        if (videoMissing) videoMissing.style.display = "none";
+        videoStatus.textContent = "Video hazır — oynatmak için dokun.";
+      });
+      giftVideo.addEventListener("error", function () {
+        giftVideo.style.display = "none";
+        if (videoMissing) videoMissing.style.display = "block";
+        videoStatus.textContent = "video.mp4 yayın kökünde bulunamadı (404).";
+      });
+    }
+
+    function openLightbox(src) {
+      var lb = document.getElementById("lightbox");
+      var img = document.getElementById("lightboxImage");
+      if (!lb || !img || !src) return;
+      img.src = src + "?t=" + Date.now();
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      var lb = document.getElementById("lightbox");
+      if (lb) lb.classList.remove("open");
+    }
+
+    var startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
+    function updateCounter() {
+      var diff = Math.max(0, Date.now() - startDate);
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    var pool = [];
+    for (var i = 1; i <= 100; i++) pool.push({ num: i, text: "Seni sevmemin #" + i + ". sebebi." });
+    var drawBtn = document.getElementById("drawReasonBtn");
+    if (drawBtn) {
+      drawBtn.addEventListener("click", function () {
+        if (!pool.length) return;
+        var item = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        document.getElementById("reasonNumber").textContent = "Sebep #" + item.num;
+        document.getElementById("reasonText").textContent = item.text;
+        document.getElementById("reasonProgress").textContent = (100 - pool.length) + " / 100 sebep çekildi.";
+        if (!pool.length) {
+          drawBtn.disabled = true;
+          document.getElementById("reasonFinish").hidden = false;
+        }
+      });
+    }
+
+    function useCoupon(el) {
+      if (!el || el.classList.contains("used")) return;
+      el.classList.add("used");
+      var st = el.querySelector(".coupon-status");
+      if (st) st.textContent = "Kullanıldı ✓";
+    }
+
+    var noBtn = document.getElementById("noBtn");
+    var stage = document.getElementById("btnStage");
+    var noClicks = 0;
+
+    function dodgeNo(e) {
+      if (e) e.preventDefault();
+      if (!noBtn || !stage) return;
+      noClicks += 1;
+      if (noClicks >= 3) {
+        noBtn.style.display = "none";
+        return;
+      }
+      var sr = stage.getBoundingClientRect();
+      var br = noBtn.getBoundingClientRect();
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.floor(Math.random() * Math.max(10, sr.width - br.width - 10)) + "px";
+      noBtn.style.top = Math.floor(Math.random() * Math.max(10, sr.height - br.height - 10)) + "px";
+    }
+
+    if (noBtn) {
+      noBtn.addEventListener("touchstart", dodgeNo, { passive: false });
+      noBtn.addEventListener("click", dodgeNo);
+    }
+
+    var yesBtn = document.getElementById("yesBtn");
+    if (yesBtn) {
+      yesBtn.addEventListener("click", function () {
+        document.getElementById("todayDateText").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+        stage.style.display = "none";
+        document.getElementById("acceptedBox").style.display = "block";
+      });
+    }
+  </script>
+</body>
+</html>
