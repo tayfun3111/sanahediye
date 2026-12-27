@@ -351,7 +351,7 @@
       <p class="section-sub">Oynat tuşuna basarak izleyebilirsin</p>
       <div class="video-wrap">
         <video id="giftVideo" controls playsinline preload="auto">
-          <source src="./video.mp4?v=20261227c" type="video/mp4" />
+          <source src="./video.mp4?v=20261227d" type="video/mp4" />
           Tarayıcın video oynatmayı desteklemiyor.
         </video>
         <div class="video-missing" id="videoMissing">
@@ -407,6 +407,12 @@
   <script>
     function openEnvelope() {
       document.body.classList.add("opened");
+      var intro = document.getElementById("intro-screen");
+      var main = document.getElementById("main-content");
+      if (intro) intro.style.display = "none";
+      if (main) main.style.display = "block";
+      var letter = document.getElementById("apology-letter");
+      if (letter) letter.style.display = "block";
       window.scrollTo(0, 0);
     }
 
@@ -417,87 +423,4 @@
       giftVideo.addEventListener("loadedmetadata", function () {
         giftVideo.style.display = "block";
         if (videoMissing) videoMissing.style.display = "none";
-        videoStatus.textContent = "Video hazır — oynatmak için dokun.";
-      });
-      giftVideo.addEventListener("error", function () {
-        giftVideo.style.display = "none";
-        if (videoMissing) videoMissing.style.display = "block";
-        videoStatus.textContent = "video.mp4 yayın kökünde bulunamadı (404).";
-      });
-    }
-
-    function openLightbox(src) {
-      var lb = document.getElementById("lightbox");
-      var img = document.getElementById("lightboxImage");
-      if (!lb || !img || !src) return;
-      img.src = src + "?t=" + Date.now();
-      lb.classList.add("open");
-    }
-
-    function closeLightbox() {
-      var lb = document.getElementById("lightbox");
-      if (lb) lb.classList.remove("open");
-    }
-
-    var startDate = new Date("2026-10-11T12:23:00+03:00").getTime();
-    function updateCounter() {
-      var diff = Math.max(0, Date.now() - startDate);
-      document.getElementById("days").textContent = Math.floor(diff / 86400000);
-      document.getElementById("hours").textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
-    }
-    updateCounter();
-    setInterval(updateCounter, 1000);
-
-    var pool = [];
-    for (var i = 1; i <= 100; i++) pool.push({ num: i, text: "Seni sevmemin #" + i + ". sebebi." });
-    var drawBtn = document.getElementById("drawReasonBtn");
-    if (drawBtn) {
-      drawBtn.addEventListener("click", function () {
-        if (!pool.length) return;
-        var item = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-        document.getElementById("reasonNumber").textContent = "Sebep #" + item.num;
-        document.getElementById("reasonText").textContent = item.text;
-        document.getElementById("reasonProgress").textContent = (100 - pool.length) + " / 100 sebep çekildi.";
-        if (!pool.length) {
-          drawBtn.disabled = true;
-          document.getElementById("reasonFinish").hidden = false;
-        }
-      });
-    }
-
-    function useCoupon(el) {
-      if (!el || el.classList.contains("used")) return;
-      el.classList.add("used");
-      var st = el.querySelector(".coupon-status");
-      if (st) st.textContent = "Kullanıldı ✓";
-    }
-
-    var noBtn = document.getElementById("noBtn");
-    var stage = document.getElementById("btnStage");
-    function moveNo(e) {
-      if (e) e.preventDefault();
-      var sr = stage.getBoundingClientRect();
-      var br = noBtn.getBoundingClientRect();
-      noBtn.style.position = "absolute";
-      noBtn.style.left = Math.floor(Math.random() * Math.max(10, sr.width - br.width - 10)) + "px";
-      noBtn.style.top = Math.floor(Math.random() * Math.max(10, sr.height - br.height - 10)) + "px";
-    }
-    if (noBtn) {
-      noBtn.addEventListener("mouseenter", moveNo);
-      noBtn.addEventListener("touchstart", moveNo, { passive: false });
-      noBtn.addEventListener("click", moveNo);
-    }
-
-    var yesBtn = document.getElementById("yesBtn");
-    if (yesBtn) {
-      yesBtn.addEventListener("click", function () {
-        document.getElementById("todayDateText").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-        stage.style.display = "none";
-        document.getElementById("acceptedBox").style.display = "block";
-      });
-    }
-  </script>
-</body>
-</html>
+        videoStatus.textContent = "Video hazır — oyn
